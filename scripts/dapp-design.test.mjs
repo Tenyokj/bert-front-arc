@@ -2,7 +2,7 @@ import { readPreRedesign, preRedesignFiles } from "./pre-redesign-baseline.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 
 const root = new URL("../", import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), "utf8");
@@ -25,8 +25,19 @@ test("only explicitly approved UX surfaces differ; wallet, contract and financia
   for (const file of ["src/components/CommunityWorkspacePage.tsx", "src/components/CommunitySidebar.tsx", "src/components/CommunityDirectory.tsx", "src/components/BinaryProposalWorkspace.tsx", "src/components/SlateRoundWorkspace.tsx", "src/components/CommunityMilestonePanel.tsx", "src/components/CommunityTranchePayment.tsx", "src/app/(dapp)/v3/communities/[id]/page.tsx", "src/app/(dapp)/v3/communities/[id]/proposals/[proposalId]/page.tsx", "src/app/(dapp)/v3/communities/[id]/rounds/[roundId]/page.tsx"]) visual.add(file);
   for (const file of ["src/app/(dapp)/admin/page.tsx", "src/app/(dapp)/ideas/page.tsx", "src/app/(dapp)/rounds/page.tsx", "src/app/(dapp)/profile/page.tsx", "src/app/demo/ideas/page.tsx", "src/app/demo/rounds/page.tsx", "src/components/RevenueTreasuryPanel.tsx", "src/components/DappDashboardLiveStats.tsx"]) visual.add(file);
   for (const file of files.filter((file) => !visual.has(file))) {
+    if (/^package(?:-lock)?\.json$/.test(file)) {
+      // Reviewed dependency-only patch: keep an exact hash gate, not a blanket exemption.
+      const reviewed = JSON.parse(read("scripts/fixtures/dependency-patch-2026-12-10.json"));
+      assert.equal(createHash("sha256").update(read(file)).digest("hex"), reviewed.files[file], file);
+      continue;
+    }
     const original = committed(file);
-    const current = read(file).replace('import { useProtocolReceipt as useWaitForTransactionReceipt } from "@/hooks/useProtocolReceipt";\n', "");
+    let current = read(file).replace('import { useProtocolReceipt as useWaitForTransactionReceipt } from "@/hooks/useProtocolReceipt";\n', "");
+    // Explicitly approved V4 navigation and read-only faucet island only.
+    if (file === "src/app/(dapp)/layout.tsx") {
+      current = current.replace('  { href: "/v4", label: "V4 Requests", variant: "demo" as const },\n', "");
+      current = current.replace('import { TestnetFaucet } from "@/components/dapp/TestnetFaucet";\n', "").replace('      <TestnetFaucet />\n', "");
+    }
     const originalImport = original.match(/import\s*\{[^}]*\}\s*from "wagmi";/g)?.find((value) => value.includes("useWaitForTransactionReceipt"));
     const currentImport = current.match(/import\s*\{[^}]*\}\s*from "wagmi";/g)?.[0];
     assert.equal(originalImport && currentImport ? current.replace(currentImport, originalImport) : current, original, file);

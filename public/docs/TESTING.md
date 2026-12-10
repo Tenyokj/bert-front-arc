@@ -1,5 +1,11 @@
 # BERT Contributor Testing Guide
 
+Latest V4 local client/release-tooling matrix:
+[5 December client QA](V4-CLIENT-QA.md), with 459 ordinary and 459 coverage tests,
+production-browser scenarios for all three modes, actual Graph/reorg/replay and
+Console reconciliation. [Public rollout](V4-CONTROLLED-ROLLOUT.md) remains separate;
+local MockUSDC/injected-wallet evidence is not native Arc acceptance.
+
 For the V3.2.1 Manager 2.0.1, also test the complete
 [Admin-tranche quorum flow](V3.2-TRANCHE-QUORUM.md): no automatic initial payout,
 fresh approvals per stage, current-role nonce validity, permissionless fixed
@@ -55,6 +61,39 @@ slither . --filter-paths "node_modules|test|legacy"
 
 Coverage identifies unexecuted paths; it is not proof of correctness. Slither
 findings must be reproduced and triaged against the actual capability graph.
+
+### V4 Coverage and Deployment-Size Checks
+
+Hardhat 3 coverage instruments Solidity and expands creation/runtime bytecode.
+Its local network permits larger instrumented contracts; that is NOT deployment
+evidence. The V4 size tests still run during coverage, using
+`test/deployment-artifacts.ts` to compile the same configured compiler settings
+without instrumentation into isolated `.artifacts-deployment-size` / `.cache-deployment-size`.
+The child compiler strips inherited Hardhat CLI globals (Mocha exports coverage
+through the environment), verifies that no instrumented source remains and checks
+ABI equality. Ordinary tests measure the active uninstrumented build and the
+revenue tests compare prepared initcode with the actual deployment transaction.
+No tests or Solidity files are skipped, and no global unlimited-size setting is
+added to the deployment/default network configuration.
+
+The Hub-origin stores exact compiler-linked creation code in bounded STOP-prefixed
+containers. Container payload max24575 plus STOP respects EIP-170; reconstructed
+Hub initcode including arguments retains the EIP-3860 limit. Coverage is not a
+reason to remove provenance or exact helper-code checks. Do not mix artifacts from
+different compilation batches when these checks embed helper runtime hashes.
+
+For reproducible clean runs, execute sequentially, not alongside Slither:
+
+```sh
+npx hardhat clean
+npx hardhat test --coverage
+# Preserve coverage/html or coverage/lcov.info before a later clean if needed.
+npx hardhat clean
+npx hardhat test
+```
+
+The coverage report measures executed statements/lines, not independent review,
+economic correctness, full branch coverage or deployability of instrumented code.
 
 The [Authority Map](AUTHORITY-MAP.md) separates ProxyAdmin, protocol Admin,
 Community Admin and signer powers and records the focused economic-boundary

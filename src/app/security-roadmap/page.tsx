@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { SiteFrame } from "@/components/site/SiteFrame";
+import { V4Guide } from "@/components/site/V4Guide";
 
-const UPDATED_AT = "November 25, 2026";
+const UPDATED_AT = "December 4, 2026 (local candidate; not a new audit)";
 
 export default function SecurityRoadmapPage() {
   return (
@@ -29,6 +30,7 @@ export default function SecurityRoadmapPage() {
           </aside>
 
           <section className="space-y-10 border-t border-white/12 pt-8">
+            <V4Guide topic="security" />
             <section id="status" className="space-y-3">
               <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">Current Status</h2>
               <p className="text-base leading-relaxed text-slate-700 dark:text-slate-200">
@@ -89,8 +91,8 @@ export default function SecurityRoadmapPage() {
             <section id="incident" className="space-y-3">
               <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">Incident Response Baseline</h2>
               <p className="text-base leading-relaxed text-slate-700 dark:text-slate-200">
-                Default response flow: <strong>pause -&gt; isolate -&gt; diagnose -&gt; patch -&gt; verify -&gt; unpause</strong>.
-                No production resume before root-cause verification and regression checks.
+                For pausable V2 and eligible V3 paths: <strong>pause -&gt; isolate -&gt; diagnose -&gt; patch or replace where permitted -&gt; verify -&gt; unpause</strong>.
+                Immutable V4 has no global pause or in-place patch; alert users, stop new issuance where possible and follow existing fixed claim/expiry paths. Pausing a Community does not stop V4 clocks.
               </p>
             </section>
 

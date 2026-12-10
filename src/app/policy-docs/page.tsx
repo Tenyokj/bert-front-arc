@@ -12,6 +12,7 @@ import {
 import { USDC_DECIMALS } from "@/lib/dapp-onchain";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import { SiteFrame } from "@/components/site/SiteFrame";
+import { V4Guide } from "@/components/site/V4Guide";
 
 function formatUsdc(value?: bigint) {
   if (value === undefined) return "—";
@@ -109,6 +110,7 @@ export default function PolicyDocsPage() {
           </aside>
 
           <main className="space-y-12 border-t border-white/12 pt-8">
+            <V4Guide topic="governance" />
             <section id="snapshot" className="space-y-4">
               <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">Live Policy Snapshot</h2>
               <p className="text-base leading-relaxed text-slate-700 dark:text-slate-200">

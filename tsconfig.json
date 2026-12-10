@@ -42,6 +42,7 @@
     "node_modules",
     "subgraph/**",
     "subgraph-v3/**",
+    "subgraph-v4/**",
     "bert-docs/**"
   ]
 }

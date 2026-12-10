@@ -3,7 +3,7 @@ export function installWallet({ account, rpc, accounts = [account] }) {
   // Init scripts also run in opaque about:blank documents, where storage is unavailable.
   if (location.protocol !== "http:" || location.hostname !== "127.0.0.1") return;
   const url = new URL(rpc);
-  if (url.hostname !== "127.0.0.1" || url.port !== "18545") throw new Error("Non-local E2E RPC refused");
+  if (url.protocol !== "http:" || url.hostname !== "127.0.0.1" || !["18545", "18546"].includes(url.port)) throw new Error("Non-local E2E RPC refused");
   const listeners = new Map();
   const savedAccount = sessionStorage.getItem("bert-e2e-selected-account");
   if (savedAccount && accounts.some((candidate) => candidate.toLowerCase() === savedAccount.toLowerCase())) account = savedAccount;

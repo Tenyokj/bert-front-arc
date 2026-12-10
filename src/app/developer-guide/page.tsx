@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SiteFrame } from "@/components/site/SiteFrame";
+import { V4Guide } from "@/components/site/V4Guide";
 
 export default function DeveloperGuidePage() {
   return (
@@ -32,6 +33,7 @@ export default function DeveloperGuidePage() {
           </aside>
 
           <main className="space-y-12 border-t border-white/12 pt-8">
+            <V4Guide topic="developer" />
             <section id="v2" className="space-y-4">
               <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">What Changed In V2</h2>
               <p className="text-base leading-relaxed text-slate-700 dark:text-slate-200">
@@ -54,27 +56,28 @@ export default function DeveloperGuidePage() {
             </section>
 
             <section id="quickstart" className="space-y-4">
-              <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">Quick Start (5 min)</h2>
+              <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">Start with an isolated, reproducible environment</h2>
               <p className="text-base leading-relaxed text-slate-700 dark:text-slate-200">
-                This is the shortest reliable flow to run BERT locally and submit real transactions from the UI.
-                Use one terminal for Hardhat node and another for frontend.
+                Install the Node version required by each repository and use its checked-in lockfile. Copy only public example configuration. Never use a production wallet or live USDC for a rehearsal. The V4 browser runners deploy and close their own local fixtures:
               </p>
               <div className="rounded-2xl border border-white/15 bg-white/5 p-4">
                 <pre className="overflow-x-auto text-sm leading-relaxed text-slate-800 dark:text-slate-200">
-{`# Terminal A
-npx hardhat node
+{`# In bert-core: build the exact current Solidity artifacts
+npm ci
+npm run compile
+node scripts/docs/generate-contract-reference.mjs --check
 
-# Terminal B (core/deploy)
-npx hardhat run scripts/deploy/deploy-proxies.ts --network localhost
-npx hardhat console --network localhost
-
-# Terminal C (frontend)
-npm run dev`}
+# In the frontend: install and verify before running a rehearsal
+npm ci
+npm test
+npm run typecheck
+# Owned local fixtures, injected TEST wallet, no public transactions
+node scripts/e2e/v4-create-local.mjs
+node scripts/e2e/v4-community-local.mjs`}
                 </pre>
               </div>
               <p className="text-base leading-relaxed text-slate-700 dark:text-slate-200">
-                Then copy deployed proxy addresses into <code>.env</code> and keep
-                <code> NEXT_PUBLIC_HARDHAT_RPC_URL=http://127.0.0.1:8545</code> if frontend runs on the same machine/browser profile.
+                The runners use separate loopback ports and build folders, compiled Core artifacts and MockUSDC. They are not real MetaMask or public Arc pilots. For manual integration, configure exact addresses, chain and RPC from your own deployment evidence, then restart Next.js. NEXT_PUBLIC_* values are exposed in the browser: never put secrets there.
               </p>
             </section>
 

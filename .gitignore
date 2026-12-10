@@ -29,6 +29,8 @@ pnpm-debug.log*
 *.tsbuildinfo
 .e2e-results/
 .next-e2e/
+.next-v4-e2e/
+.next-v4-community-e2e/
 subgraph/.revenue-native/
 
 #other

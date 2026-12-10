@@ -5,6 +5,7 @@ import { LandingLayers, LandingPayout, LandingReveal } from "./LandingExperience
 import { ConsoleLaptop, ProtocolJourney, TechnologyRail } from "./LandingMore";
 import { WorldAvailability } from "./WorldAvailability";
 import { FooterMotionControl } from "./LandingMotion";
+import { ProtocolMetrics } from "@/components/site/ProtocolMetrics";
 import styles from "./landing-main.module.css";
 
 const paths = [
@@ -50,6 +51,7 @@ export function LandingMain() {
       <div className={styles.consoleFeatures}><div><FiLayers aria-hidden /><h3>Monitor the layers.</h3><p>Follow global funding and Community activity, with source and indexer state visible.</p></div><div><FiDatabase aria-hidden /><h3>Explore the records.</h3><p>Browse indexed collections and inspect deployed proxy and implementation addresses.</p></div><div><FiCode aria-hidden /><h3>Ask your own questions.</h3><p>Use Query Studio for read-only GraphQL. No wallet, signatures or transactions needed.</p></div></div>
     </div></section>
 
+    <ProtocolMetrics group="delivery" />
     <section id="get-involved" className={`${styles.joinSection} ${styles.section}`} aria-labelledby="join-title"><div className={styles.wrap}>
       <div className={styles.joinHeading}><div><p className={styles.kicker}>OPEN SOURCE. STILL EARLY.</p><h2 id="join-title">Build the next<br /><span>chapter with us.</span></h2></div><div><p>BERT is a testnet product looking for real feedback, contributors and communities willing to try a complete funding flow. Start with one useful contribution, not a promise to do everything.</p><a className={styles.lightButton} href="https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/CONTRIBUTING.md" target="_blank" rel="noreferrer">Find your first contribution <FiGithub aria-hidden /></a></div></div>
       <div className={styles.contributionRoles}>{["Testers & QA", "Frontend", "Solidity", "Security review", "Docs & education", "Community & content"].map((role) => <span key={role}><FiPlus aria-hidden />{role}</span>)}</div>

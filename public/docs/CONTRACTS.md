@@ -20,7 +20,11 @@ contracts. The current public protocol layers are V2.4 and V3.2.1; see
 - `v1.2.0`: conditional stake-backed grant selection, proposal-level net funding targets, refundable losing pledges, fee escrow, deadline-driven grant refunds, and a bounded `5..50` round size
 - `v1.3.0`: V2.3 supporter-reviewed grant delivery, including winner-only milestone review and refund of unreleased failed-plan capital
 - `v1.4.0`: additive Community Factory authorization in `FundingPoolUpgradeable`, allowing V3.0 and V3.1 Treasuries to route protocol reserve concurrently without replacing either Factory
-- FundingPool `2.0.0` / Treasury `1.0.0`: V2.4 transparent accounting, delayed future-round fee policy, earned-revenue credit and immutable beneficiary payouts. Installed on Arc Testnet November 24; policy is scheduled, not active.
+- FundingPool `2.0.0` / Treasury `1.0.0`: V2.4 transparent accounting, delayed future-round fee policy, earned-revenue credit and immutable beneficiary payouts. Installed on Arc Testnet November 24; the 20%-of-eligible-earned-fee policy was activated November 27, 2026, 10:03:38 UTC. See [receipt-backed status](V2.4-ARC-TESTNET-RELEASE.md), not a fresh live-health assertion.
+- V4 Sponsored Requests: locally accepted contract candidate, not publicly deployed.
+  Organizer/Jury/Community selection and isolated milestone delivery have separate
+  terms and authority from V2/V3. See [acceptance](V4-CONTRACT-ACCEPTANCE.md) and
+  [whole-ecosystem architecture](ARCHITECTURE.md).
 
 ## Core Contracts
 
@@ -170,10 +174,10 @@ Critical invariants:
 - rejected proof must respect cooldown
 - an unclaimed or expired grant must open only the documented refund path
 
-### V3.2 Community Layer
+### V3.2.1 Community Layer
 
-V3.2 is deployed as a new Community Factory, not an upgrade of existing V3.0/V3.1
-Communities. Each Community has a thin `CommunityHub`, a sole
+V3.2.1 is deployed as a new Community Factory with Manager 2.0.1, not an upgrade of
+existing V3.0/V3.1/V3.2 instances. Each Community has a thin `CommunityHub`, a sole
 `CommunityTreasury` custodian, and dedicated Membership, Proposal, Voting,
 Winner Snapshot, and Milestone Manager modules.
 
@@ -190,10 +194,45 @@ State ownership:
 Critical invariants:
 - only the Factory-bound Hub and one-time configured modules may use their narrow Treasury capabilities
 - the immutable Administration execution wallet receives approved tranches only; it has no generic Treasury withdrawal right
-- only winning supporters may review; current V3.2 Manager 2.0.0 excludes the execution recipient from review weight/count without removing financial refund rights. Original V3.1 Managers retain the known gap (see CURRENT-RELEASE.md)
+- only eligible winning supporters may review; current Manager 2.0.1 retains V3.2's execution-recipient exclusion from review weight/count without removing financial refund rights, and fixes the bounded correction proof deadline. Original V3.1 Managers retain the self-review gap; original V3.2 Managers retain the correction-deadline defect (see CURRENT-RELEASE.md)
 - each 20/40/40 payment requires fresh current-role Admin quorum within seven active Community days
 - failed-plan refunds cover only unpaid plan capital and only the sealed winning-supporter snapshot
 - a FundingPool reserve receiver accepts a Treasury only when its Factory remains explicitly approved
+
+### V2.4 ProtocolRevenueTreasury
+
+Source: [ProtocolRevenueTreasury.sol](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/DAO/ProtocolRevenueTreasury.sol).
+This immutable contract distributes received USDC to fixed payees/shares. Its
+V2 `collect()` can claim only recorded eligible earned-revenue entitlement from
+its configured FundingPool. `release(payee)` pays only that fixed payee's share;
+relayers cannot choose another beneficiary. It is not a Pool reserve/bond/refund
+sweep. The V4 candidate uses separate earned-fee forwarding into this Treasury,
+not Treasury `collect()` to reach V4. See [V2.4](V2.4-PROTOCOL-REVENUE.md) and
+[V4 routing](V4-PROTOCOL-REVENUE.md).
+
+### V4 Sponsored Requests - Local Candidate
+
+| Source under `contracts/BERT/` | Responsibility / boundary |
+| --- | --- |
+| [SponsoredRevenueRequestRegistry](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/V4/requests/SponsoredRevenueRequestRegistry.sol) | Canonical immutable token/fee/router policy and independent-review payee screening |
+| [SponsoredRequestRegistry](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/V4/requests/SponsoredRequestRegistry.sol) | Lower-level immutable directory and constructor-helper pins; generic path is not revenue certification |
+| [SponsoredRequest](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/V4/requests/SponsoredRequest.sol) | Funded brief, one application/address, Organizer/Jury selection, selected-price handoff and original-owner refund |
+| [SponsoredCommunityRequestRegistry](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/V4/requests/SponsoredCommunityRequestRegistry.sol) | Pins genuine Hub origin and underlying request registry |
+| [SponsoredCommunityRequest](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/V4/requests/SponsoredCommunityRequest.sol) | Owns underlying request; full historical Member selection/review, complete conflict processing and human-organizer refund |
+| [SponsoredCommunityConsent](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/V4/policies/SponsoredCommunityConsent.sol) | Exact current-Admin quorum, role nonce, revocation and expiry; no Community custody access |
+| [SponsoredJuryPolicy](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/V4/policies/SponsoredJuryPolicy.sol) | Fixed Jury majority, selection and proof-specific ballots |
+| [SponsoredMilestoneEscrow](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/V4/escrow/SponsoredMilestoneEscrow.sol) | Prefunded agreed stages, executor acceptance, proof/correction/expiry, irrevocable earned net/fee credits and terminal remainder |
+| [SponsoredFeeRouter](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/V4/revenue/SponsoredFeeRouter.sol) | Recognizes canonical earned fee once, records pending liability, separately forwards to fixed Treasury |
+| [SponsoredEscrowDeployer](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/V4/escrow/deployers/SponsoredEscrowDeployer.sol), [SponsoredJuryDeployer](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/V4/policies/deployers/SponsoredJuryDeployer.sol) | Pinned stateless constructor helpers; no common user balance |
+| [CommunitySnapshotHubDeployer](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/V3/community/CommunitySnapshotHubDeployer.sol) | Constructs/records actual Hub against a matching Factory/helper configuration; bounded exact initcode storage |
+| [CommunityMembershipSnapshotModule](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/V3/modules/CommunityMembershipSnapshotModule.sol), [deployer](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/V3/modules/deployers/CommunityMembershipSnapshotModuleDeployer.sol) | Complete past eligible Membership checkpoints for new Communities, not retroactive history or a winning-supporter cohort |
+
+[Interfaces](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/V4/interfaces), [shared ABI records](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/V4/libraries/V4Types.sol)
+and [errors/enums](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/V4/utils) are separate from implementation logic.
+[NatSpec](V4-NATSPEC-REVIEW.md) documents the 38-file V4/new-snapshot scope.
+The approved 3% accepted-gross V4 testnet commission is not V2.4's 20%-of-fee policy.
+No public V4 roots, frontend/indexer acceptance, arbitration or mainnet approval
+are implied by these local contracts. Existing public Communities are unchanged.
 
 ## Supporting Contracts
 

@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-10",
+  "scope": "Same-major transport/build security patch; wallet connector versions and implementation unchanged",
+  "files": {
+    "package.json": "9249250f64054b235c2859000e71e9af6c3a5e2bf6f5dbed32ea854727af018a",
+    "package-lock.json": "49ff5b8c07fbdb361598f6fd6dc64670e6fb88f7bad734fe2b15555ccefea9cc"
+  }
+}

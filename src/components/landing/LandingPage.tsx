@@ -6,6 +6,7 @@ import { NewsCarousel } from "@/components/NewsCarousel";
 import { LandingHeader, LandingHeroArt } from "./LandingExperience";
 import { LandingMain, LandingFooter } from "./LandingMain";
 import { LandingMotion } from "./LandingMotion";
+import { ProtocolMetrics } from "@/components/site/ProtocolMetrics";
 import styles from "./landing.module.css";
 
 const display = Outfit({ subsets: ["latin"], variable: "--landing-display", display: "swap" });
@@ -55,6 +56,7 @@ export default function LandingPage() {
 
       <main>
         <div id="updates" className={styles.productionNews}><NewsCarousel /></div>
+        <ProtocolMetrics group="funding" />
         <LandingMain />
       </main>
       <LandingFooter />

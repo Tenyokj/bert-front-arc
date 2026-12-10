@@ -1,0 +1,8 @@
+{
+  "note": "Compile-only example identities, NOT deployment evidence. Replace with exact local fixture receipt addresses/start blocks before deploying.",
+  "chainId": 31337,
+  "network": "hardhat",
+  "registry": { "address": "0x0000000000000000000000000000000000000001", "startBlock": 0 },
+  "communityRegistry": { "address": "0x0000000000000000000000000000000000000002", "startBlock": 0 },
+  "router": { "address": "0x0000000000000000000000000000000000000003", "startBlock": 0 }
+}

@@ -14,13 +14,28 @@ type FaqSection = {
 
 const sections: FaqSection[] = [
   {
+    id: "sponsored-requests", title: "V4 · Sponsored work (local candidate)", items: [
+      { question: "Can I use V4 on the public testnet now?", answer: "No public V4 deployment is recorded by this candidate. Local forms and rehearsals do not make a release public. V2.4 and V3.2.1 remain separate public testnet layers; inspect deployment evidence before sending funds." },
+      { question: "How is a request different from a V2 idea?", answer: "In V2, builders propose ideas for a funding round. In V4, an organizer commits a specific brief and prefunds its budget; applicants propose competing implementations and milestone schedules. Creation, funding, selection and executor acceptance are separate actions." },
+      { question: "Who chooses the executor and approves their work?", answer: "The order fixes one mode: the organizer, an independent fixed Jury, or an authenticated Community. Community mode first needs current Admin-quorum consent to exact terms. Members then select and review; Admin consent is not a withdrawal from Community Treasury." },
+      { question: "How much voting weight does a V4 Member have?", answer: "One eligible historical Member address, one vote. The denominator is the full conflict-adjusted snapshot, not only voters who turn up. Decisions require strictly more than half of that population and at least three approvals. This is not the USDC-weighted V2/V3 rule." },
+      { question: "Can an applicant vote for their own work?", answer: "No. All applicants remain excluded from the order's Community electorate even after losing or withdrawing. Organizer, fee router and fixed Treasury beneficiaries are also conflicts. Every application slot must be processed before the final electorate is sealed." },
+      { question: "Does milestone approval send money immediately?", answer: "No. Approval vests fixed-payee executor and fee credits. Executor withdrawal, earned-fee collection, Treasury forwarding and beneficiary payout are separate transactions. A displayed vested amount does not prove a wallet transfer happened." },
+      { question: "Is the V4 fee 20%?", answer: "No. The approved testnet V4 setting is 3% of accepted gross, entirely to RevenueTreasury: 100 gross means 97 executor credit and 3 fee credit. V2.4's 20% share of eligible fees is separate. There is no application or refund fee." },
+      { question: "What if reviewers reject good work or remain silent?", answer: "There is no built-in arbitration or guarantee of objective fairness. Correction and bounded review/expiry rules prevent endless lockup but do not guarantee payment. Unapproved gross becomes refundable on the appropriate expiry path; earlier vested credits survive." },
+      { question: "Can V4 be paused or upgraded like V2?", answer: "No global pause or proxy upgrade is built into these immutable testnet orders. A new deployment cannot patch an existing escrow. Community pause blocks relevant decisions but does not stop V4 wall-clock deadlines. Mainnet architecture is a future decision, not a promised safeguard." },
+      { question: "Why do public metrics show Unavailable instead of zero?", answer: "Missing deployment configuration, failed reads or incomplete scans cannot establish a zero total. Pool custody differs from actual grant payments. A completed V4 escrow means all stages were approved, not necessarily every credit withdrawn. Sources and snapshot blocks are shown." },
+      { question: "Where do I get test USDC?", answer: "Use the Get test USDC link in the dApp to open Circle's official faucet. Select USDC and Arc Testnet and check the receiving address. These tokens have no monetary value. The link does not request signatures or change wallet settings." },
+    ],
+  },
+  {
     id: "introduction",
     title: "Introduction",
     items: [
       {
         question: "What is BERT now?",
         answer:
-          "BERT is programmable USDC-native funding infrastructure for Arc. It coordinates proposal intake, round voting, treasury accounting, and milestone-based grant release through upgradeable smart contracts.",
+          "BERT coordinates USDC-native funding and reviewed execution. Public testnet layers are V2.4 global funding and V3.2.1 Community infrastructure. V4 sponsored requests are a local candidate. V2 uses proxies; V3 Community generations and V4 orders must not all be described as upgradeable.",
       },
       {
         question: "What economic model does BERT use?",

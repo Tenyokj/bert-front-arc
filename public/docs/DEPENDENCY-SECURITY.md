@@ -1,5 +1,8 @@
 # Core Dependency Security - 24 October 2026
 
+Latest candidate update: [10 December dependency patch](V4-DEPENDENCY-PATCH-2026-12-10.md).
+Viem/cross-spawn/ws were updated; the audit snapshot below is historical.
+
 ## Scope
 
 This patch updates development/deployment tooling, not the deployed protocol.
