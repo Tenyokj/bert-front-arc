@@ -36,3 +36,6 @@ subgraph/.revenue-native/
 #other
 bert-contracts/
 
+.vercel
+.env*
+!.env.example
