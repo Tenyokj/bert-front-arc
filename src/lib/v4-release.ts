@@ -20,6 +20,8 @@ const USDC = "0x3600000000000000000000000000000000000000";
 const TREASURY = getAddress("0xeCF9D2fD1914D1aFa124498931fdAA976D4e143b");
 const OWNER = getAddress("0xA4B0a01dB1d68D4CDB007F78bAB63Cb4ebd814bF");
 const unavailable = () => new Error("V4 writes are local-only until a reviewed Arc Testnet release is installed and approved. Mainnet is not supported.");
+const pilotHostAllowed = () => typeof window === "undefined"
+  || /^bert-front-arc-ko8f-[a-z0-9]+-tenyokjs-projects\.vercel\.app$/.test(window.location.hostname);
 const adminAbi = parseAbi(["function owner() view returns (address)"]);
 
 function address(value: unknown): Address {
@@ -37,7 +39,7 @@ function hash(value: unknown): Hex {
 export function reviewedV4Release(requireApproval = true): Release {
   const value = v4ArcRelease as Release | null;
   if (!value || value.schemaVersion !== 1 || value.chainId !== 5042002 || typeof value.publicWritesApproved !== "boolean"
-    || (requireApproval && !value.publicWritesApproved)) throw unavailable();
+    || (requireApproval && (!value.publicWritesApproved || !pilotHostAllowed()))) throw unavailable();
   hash(value.fingerprint);
   if (address(value.token?.address) !== USDC || address(value.treasury?.address) !== TREASURY
     || address(value.proxyAdmin?.owner) !== OWNER) throw unavailable();
@@ -83,7 +85,8 @@ export function v4WriteAccess(deployment: V4Deployment | null, readChain: number
     if (!deployment || v4WriteChain(deployment, { recovery: true }) !== readChain) throw new Error("The configured read network does not match the reviewed V4 deployment.");
     if (deployment.chainId === 31337) return { enabled: true, reason: "Reviewed local deployment", pins: localPins };
     const r = reviewedV4Release(false);
-    return { enabled: r.publicWritesApproved, reason: r.publicWritesApproved ? "Reviewed Arc Testnet pilot release" : "Arc writes are not approved; exact read-only recovery remains available.", pins: {
+    const enabled = r.publicWritesApproved && pilotHostAllowed();
+    return { enabled, reason: enabled ? "Reviewed Arc Testnet pilot release" : "Arc pilot signatures require the dedicated Preview URL; exact read-only recovery remains available.", pins: {
       registry: hash(r.components.SponsoredRevenueRequestRegistry.runtimeHash), token: hash(r.token.runtimeHash),
       community: hash(r.components.SponsoredCommunityRequestRegistry.runtimeHash), origin: hash(r.components.CommunitySnapshotHubDeployer.runtimeHash),
     } as V4RuntimePins };

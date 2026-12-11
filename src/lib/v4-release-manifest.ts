@@ -2,7 +2,7 @@
 export const v4ArcRelease: unknown = {
   "schemaVersion": 1,
   "chainId": 5042002,
-  "publicWritesApproved": false,
+  "publicWritesApproved": true,
   "fingerprint": "0x02d87331e7f68fe52aeb5439bf5eff40c743a37a4539d1440c2fb3d19d4d7b1a",
   "token": {
     "address": "0x3600000000000000000000000000000000000000",
