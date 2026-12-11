@@ -10,7 +10,7 @@ It presents two on-chain protocol layers:
 - **BERT V2.4**: transparent Pool accounting and earned-fee revenue, retaining V2.3 ideas, conditional pledges and winning-backer-reviewed 20/40/40 grants. Legacy rounds retain their stored 30/40/30 reviewer policy.
 - **BERT V3.2 Community Layer**: independent modular Community Hubs with membership, validation, Binary/Slate voting, supporter-reviewed 20/40/40 execution plans, validator rewards and quorum-protected treasury actions.
 
-**Community Layer V3.2.1 is deployed on Arc Testnet (25 October 2026).** V2.4 revenue policy activation is recorded at block 74359134 on 27 November; this does not change V2.3 grant review. New Communities use the V3.2.1 hotfix Factory and graph v3.2.1. Historical V3.2.0 Communities retain their original Manager correction-deadline defect. Original V3.1 Communities remain accessible with their immutable earlier policy. V4 is a local candidate, not another public deployment. See [release scope](public/docs/CURRENT-RELEASE.md).
+**Community Layer V3.2.1 is deployed on Arc Testnet (25 October 2026).** V2.4 revenue policy activation is recorded at block 74359134 on 27 November; this does not change V2.3 grant review. New Communities use the V3.2.1 hotfix Factory and graph v3.2.1. Historical V3.2.0 Communities retain their original Manager correction-deadline defect. Original V3.1 Communities remain accessible with their immutable earlier policy. V4 infrastructure and its isolated Graph are deployed on Arc Testnet; the frontend is a guarded candidate with signing disabled. See [V4 readiness](V4-ARC-READINESS.md). See [release scope](public/docs/CURRENT-RELEASE.md).
 
 The deployed testnet app is available at [bertdao.vercel.app](https://bertdao.vercel.app). This repository contains only public client-side configuration and ABIs. Never put private keys, World ID signing keys, deployment keys, or Redis tokens in `NEXT_PUBLIC_*` variables.
 
@@ -18,7 +18,12 @@ For read-only V2.3/V3.2 monitoring (including retained V3.1 Communities) and pub
 
 ## Repository Map
 
-### Local V4 Client Candidate
+### V4 Client Candidate
+
+**11 December 2026:** V4 infrastructure and its isolated Graph are deployed on
+Arc Testnet; Console PR #8 is merged. This frontend contains the verified manifest
+with `publicWritesApproved: false`. Public signing and a completed native delivery
+pilot are not claimed. See [current Arc readiness](V4-ARC-READINESS.md).
 
 The local V4 integration starts at `/v4`, with directory-qualified detail routes
 `/v4/requests/direct/:id` and `/v4/requests/community/:id`. Directory and details
@@ -48,7 +53,7 @@ execution, explicit next-stage start, expiry, executor withdrawals, human-organi
 policy refunds and earned-fee collection/forwarding now use that same journal. Public
 financial actions stay disabled.
 See [V4 client integration](V4-CLIENT-INTEGRATION.md) for configuration, verification
-limits and the remaining transaction, Graph and Console work. Existing V2/V3
+limits and the remaining source-verification, pilot and frontend publication work. Existing V2/V3
 routes and the wallet connector remain in place.
 
 ### Activity And Information Pages

@@ -6,14 +6,14 @@ advisories remain open; see [dependency triage](public/docs/V4-DEPENDENCY-TRIAGE
 PR preparation is not public rollout approval.
 The owner-approved [restricted testnet dependency decision](public/docs/V4-DEPENDENCY-DECISIONS-2026-12-10.md)
 applies only to the exact reviewed lockfiles, not mainnet, real assets or public
-transaction authorization. The compiled signing manifest remains null.
+transaction authorization. The installed Arc manifest has `publicWritesApproved: false`.
 
-Status: locally tested candidate, snapshot-creation update 10 December 2026. No public V4 deployment
-or frontend publication is performed by this work. Core contract acceptance is
-separate from client acceptance; this document does not certify mainnet safety.
-The Arc release guard is implemented, but its compiled manifest is deliberately
-null: current public signatures remain OFF. Local lifecycle evidence below does
-not establish a public deployment. See "Arc Release Guard" for the current gate.
+Status update, 11 December 2026: all 14 infrastructure creations are deployed on
+Arc Testnet, the separate V4 Graph is synced and Console PR #8 is merged.
+The exact receipt/runtime manifest is installed with public signatures OFF.
+See [current Arc readiness](V4-ARC-READINESS.md) for addresses and remaining gates.
+Local lifecycle evidence below remains historical local evidence, not proof of
+a public delivery pilot or mainnet safety. Frontend PR #63 remains a draft.
 
 ## Routes And Scope
 
@@ -40,7 +40,7 @@ from hashes. Human-readable metadata fetching is not implemented yet.
 
 ## Snapshot-Origin Community Creation
 
-Implemented locally; public Arc writes remain disabled by the null release
+Implemented locally; public Arc writes remain disabled by the unapproved release
 manifest. This route does not replace the existing V3 creation route or change
 its Factory defaults. It derives the new Factory from the reviewed origin and
 the reserve from the pinned ProtocolRevenueTreasury, not from editable form inputs.
@@ -128,8 +128,8 @@ snapshots only, never an existing order's fixed electorate.
 V4_BROWSER_PRODUCTION=1 V4_SNAPSHOT_MEMBERSHIP_ONLY=1 node scripts/e2e/v4-community-local.mjs
 ```
 
-Public manifest review, deployment, indexing/source verification and native pilot
-remain release gates. Local onboarding does not turn on Arc writes.
+Infrastructure and indexing are now deployed; source verification and the native
+pilot remain separate gates. Local onboarding does not turn on Arc writes.
 
 ## Organizer/Jury Draft Creation
 
@@ -399,9 +399,10 @@ learned from an arbitrary RPC to authorize spending. Public writes remain disabl
 
 ## Arc Release Guard (5 December 2026)
 
-`src/lib/v4-release-manifest.ts` is deliberately `null`: no public V4 release is
-installed. Arc signing cannot be enabled by env addresses, runtime env values,
-matching getters or RPC-returned bytecode. Local behavior remains unchanged.
+`src/lib/v4-release-manifest.ts` now contains the verified 11 December infrastructure
+with `publicWritesApproved: false`. This installs provenance, not signing approval.
+Arc signing cannot be enabled by env addresses, runtime env values, matching getters
+or RPC-returned bytecode. Local behavior remains unchanged.
 
 The implemented Arc path requires an explicitly approved build-time manifest:
 both registries, official USDC, existing Treasury, all 14 creation receipts/block
@@ -421,8 +422,9 @@ evicted. Even cached proofs recheck the network and header.
 Disabling new signatures retains parsing and read-only recovery for the installed
 release. Recovery still authenticates code/provenance and exact receipts/effects;
 it never resends, simulates a retry or declares success from an error message.
-Mainnet is unsupported. Public deployment, origin-Community setup UI, Graph
-publication, explorer verification and native pilot remain separate open gates.
+Mainnet is unsupported. Infrastructure deployment and Graph publication are
+complete; public origin-Community onboarding, explorer verification and the native
+delivery pilot remain separate acceptance gates. See the current readiness record.
 The approval flag governs this client build, not contract permissions: it cannot
 revoke old browser bundles, signed transactions or direct contract calls.
 
