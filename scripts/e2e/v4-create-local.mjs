@@ -254,12 +254,19 @@ try {
   await panel().getByLabel("Your approach", { exact: true }).fill("Implement a reproducible server with integration tests and deployment documentation.");
   await panel().getByLabel("Delivery agreement and acceptance criteria", { exact: true }).fill("Acceptance requires working code, passing tests, and delivery of the fixed checklist for each milestone.");
   await panel().getByLabel("Milestone 1 requirements", { exact: true }).fill("A working proof of concept with automated tests.");
+  await expect(panel().getByLabel("Candidate ID (0 = reject all)", { exact: true })).not.toBeVisible();
+  await expect(panel().getByRole("button", { name: "Preview executor acceptance", exact: true })).not.toBeVisible();
+  await expect(panel().getByRole("button", { name: "Preview organizer refund withdrawal", exact: true })).not.toBeVisible();
+  await panel().getByLabel("Milestone 1 gross USDC", { exact: true }).fill("0,30");
+  await expect(panel().getByLabel("Milestone 1 gross USDC", { exact: true })).toHaveAttribute("aria-invalid", "true");
+  await expect(panel().getByText(/Use a positive USDC amount/)).toBeVisible();
   await panel().getByLabel("Milestone 1 gross USDC", { exact: true }).fill("1100");
   const beforeInvalid = await page.evaluate(() => window.__e2eTransactions.length);
   await panel().getByRole("button", { name: "Preview application", exact: true }).click();
   await expect(panel().getByRole("alert").filter({ hasText: "exceeds this request's budget" })).toBeVisible({ timeout: 15_000 });
   assert.equal(await page.evaluate(() => window.__e2eTransactions.length), beforeInvalid);
-  await panel().getByLabel("Milestone 1 gross USDC", { exact: true }).fill("400");
+  await panel().getByLabel("Milestone 1 gross USDC", { exact: true }).fill("\t400 ");
+  await expect(panel().getByLabel("Milestone 1 gross USDC", { exact: true })).toHaveAttribute("aria-invalid", "false");
   await panel().getByRole("button", { name: "Add milestone", exact: true }).click();
   await panel().getByLabel("Milestone 2 requirements", { exact: true }).fill("A completed server and documented production handover.");
   await panel().getByLabel("Milestone 2 gross USDC", { exact: true }).fill("500");
@@ -268,6 +275,8 @@ try {
   await page.screenshot({ path: path.join(output, "native-application-mobile-form.png"), fullPage: true });
   await panel().getByRole("button", { name: "Preview application", exact: true }).click();
   await expect(panel().getByText("Action preview ready. No transaction submitted.", { exact: true })).toBeVisible({ timeout: 15_000 });
+  await expect(panel().getByRole("region", { name: "Action preview", exact: true })).toBeFocused();
+  await expect(panel().getByRole("region", { name: "Your application summary", exact: true })).toBeVisible();
   await acknowledgeAction("application"); await loseBroadcastResult();
   await panel().getByRole("button", { name: "Submit application", exact: true }).click();
   await expect(panel().getByText(/Outcome unconfirmed. Do not send this action again/)).toBeVisible({ timeout: 15_000 });
@@ -285,7 +294,8 @@ try {
   actionReceipts.push({ action: "apply", hash: applicationHash });
   await page.screenshot({ path: path.join(output, "native-funding-application.png"), fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(panel().getByRole("heading", { name: "Funding and applications", exact: true })).toBeVisible();
+  await expect(panel().getByRole("heading", { name: "Apply to this request", exact: true })).toBeVisible();
+  await expect(panel().getByRole("button", { name: "Preview application", exact: true })).not.toBeVisible();
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, "Mobile action layout must not overflow horizontally");
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.screenshot({ path: path.join(output, "native-funding-application-mobile.png"), fullPage: true });
@@ -318,6 +328,8 @@ try {
     // The existing mobile connector intentionally hides its text label, not its account state.
     await expect(page.getByText("Connected", { exact: true })).toBeAttached({ timeout: 30_000 });
     await page.evaluate((account) => window.__e2eSetAccount(account), actor);
+    const selection = panel().locator("details").filter({ has: page.locator('section[aria-label="Contest selection"]') }).first();
+    if (!await selection.evaluate(element => element.open)) await selection.locator("summary").first().click();
     await panel().getByRole("button", { name: "Refresh applications", exact: true }).click();
     await panel().getByLabel("Candidate ID (0 = reject all)", { exact: true }).fill(chosen);
     await panel().getByLabel("Application document or exported intent JSON", { exact: true }).fill(document);

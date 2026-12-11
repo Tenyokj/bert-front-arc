@@ -20,6 +20,14 @@ const input = { approach: "Build a reproducible working implementation with test
   { requirements: "Working proof of concept and integration tests", amount: "400", hours: "24" },
   { requirements: "Finished delivery with complete documentation", amount: "500", hours: "48" },
 ] };
+
+test("milestone amounts trim only surrounding whitespace without rounding or accepting ambiguous notation", () => {
+  for (const value of ["0.30", "\t0.30", " 0.30 ", "\u00a00.30\u00a0"]) assert.equal(api.milestoneAmount(value), 300000n);
+  for (const value of ["", " ", "0", "-0.30", "+0.30", "0,30", "0. 30", "1e3", "0.3000001", "01.30", "0x10", "1\t2"]) assert.throws(() => api.milestoneAmount(value));
+  const clean = api.applicationDocument(input, address(6), hash(3), 1000000000n);
+  const pasted = api.applicationDocument({ ...input, milestones: input.milestones.map(stage => ({ ...stage, amount: `\t${stage.amount} ` })) }, address(6), hash(3), 1000000000n);
+  assert.deepEqual(pasted, clean);
+});
 function fixture(status = 0, allowance = 0n) {
   const f = v4Fixture();
   f.set(f.request, "status", status); f.set(f.request, "applicationCount", 0n);
@@ -176,9 +184,11 @@ function contestFixture(mode = "Jury", awarded = false) {
 
 test("contest pages are bounded, keep bigint IDs and report real ballots instead of inferred votes", async () => {
   const f = contestFixture(); f.set(f.request, "applicationCount", 2n ** 100n);
+  f.set(f.request, "applicationOf", 7n);
   const result = await api.readContest(f.client, f.deployment, 1n, f.executor, 2n);
   assert.equal(result.candidates.length, 6); assert.equal(result.candidates[0].id, 2n ** 100n - 6n);
   assert.equal(result.threshold, 2n); assert.equal(result.ballot, 0n); assert.equal(result.juror, true);
+  assert.equal(result.ownApplication, 7n, "The wallet's slot is read independently of the visible candidate page.");
   f.set(f.request, "getApplication", new Error("Record unavailable"));
   await assert.rejects(() => api.readContest(f.client, f.deployment, 1n), /Record unavailable/);
 });

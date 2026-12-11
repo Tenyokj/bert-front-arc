@@ -66,6 +66,14 @@
 .error { white-space: pre-wrap; }
 .document { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 28rem; overflow: auto; font-size: .8rem; line-height: 1.7; margin: 1rem 0; }
 .notice > div, .disclosure > div { min-width: 0; width: 100%; }
+.focusTarget { scroll-margin-top: 12rem; }
+.focusTarget:focus { outline: 2px solid #91e8ff; outline-offset: 4px; }
+.fold { margin: 1.25rem 0; min-width: 0; }
+.fold > summary { cursor: pointer; color: #b4e6ff; font-weight: 600; padding: .8rem 0; }
+.fold > summary:focus-visible { outline: 2px solid #91e8ff; outline-offset: 4px; }
+.formGrid .fieldError { color: #ffc2d5; font-size: .82rem; line-height: 1.5; }
+.formGrid input[aria-invalid="true"] { border-color: #ef89a9; }
+.readable { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width: 760px) { .formGrid { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .modes, .rows { grid-template-columns: 1fr; } .terms { grid-template-columns: 1fr; gap: .35rem; } .terms dd { margin-bottom: .7rem; } .panel { padding: 1rem; } }
 @media (prefers-reduced-motion: reduce) { .button, .tabs button { transition: none; } }

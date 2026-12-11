@@ -15,8 +15,9 @@ real assets, old V2/V3 configuration changes or automatic continuation is allowe
 
 Infrastructure and Graph read checks passed. Explorer publishes all 16 inspected
 sources, with partial metadata matches explicitly recorded in V4-ARC-READINESS.md.
-There are no public orders yet. This build is a test instrument, not final release
-evidence. The public three-mode delivery/refund/fee pilot remains to be performed.
+This build is a test instrument, not final release evidence. Organizer order #1
+has now been created and funded by the owner (see the pilot progress below).
+The public three-mode delivery/refund/fee pilot remains incomplete.
 
 ## Deployed Preview Acceptance
 
@@ -42,3 +43,28 @@ creating the brief. The UI defaults are not pilot instructions: review the small
 test budget and all windows explicitly, rather than submitting the default
 1000-USDC/seven-day example. Funding and executor application remain later,
 separate actions. Keep the downloaded brief and exact-intent backups.
+
+## Organizer Pilot Progress And Application UX
+
+Order #1 is `0x790b03c6aE0b35045F5349CF2933D87DE1FfDA45`, funded with
+1 test USDC. Creation, exact approval and funding receipts were checked separately;
+funding consumed the approval. Evidence is kept outside Git in
+`release-evidence/v4-organizer-pilot-01-{creation,funding}.json`.
+No application, accepted delivery or public payout is established by these receipts.
+
+The organizer defines the brief and maximum budget. Applicants propose the exact
+ordered milestone schedule; selection accepts that whole application, not an
+editable replacement. Executor acceptance then starts the first delivery clock.
+An application preview is not an onchain application and transfers no USDC.
+
+Application amounts now ignore surrounding whitespace only. Internal spaces,
+commas, scientific notation, zero and more than six decimals remain invalid.
+Errors appear beside the amount and in an accessible action summary. A successful
+preview focuses a readable agreement/stage summary: download the intent, review
+the terms, tick the acknowledgements and explicitly submit with the executor wallet.
+Share the exported document with the organizer; its text is not recovered from a hash.
+
+The request page keeps application/selection deadlines visible, puts provenance
+in a disclosure, and separates application, selection, acceptance and delivery.
+Unknown transaction outcomes remain visible and locked until exact receipt recovery.
+This is a client-only change: no contract, fixed agreement, budget or deadline changed.
