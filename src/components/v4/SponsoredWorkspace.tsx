@@ -120,7 +120,8 @@ export function SponsoredDetail({ kind, id }: { kind: V4DirectoryKind; id: strin
       <section className={styles.panel}>
         <span className={styles.status} data-state={data.row.status}>{data.row.phase}</span>
         <div className={styles.facts}><div><span>Decision mode</span><strong>{data.row.mode}</strong></div><div><span>Original gross budget</span><strong>{amount(data.row.budget)}</strong></div><div><span>Application count</span><strong>{data.row.applications.toString()}</strong></div></div>
-        <h2>Fixed terms and provenance</h2>
+        <p>Applications close: <strong>{date(data.row.applicationDeadline)}</strong>. Selection closes: <strong>{date(data.row.selectionDeadline)}</strong>.</p>
+        <details className={styles.fold}><summary>Fixed terms, addresses and provenance</summary>
         <dl className={styles.terms}><dt>Directory entry</dt><dd><Address value={data.row.address} /></dd><dt>Underlying request</dt><dd><Address value={data.row.request} /></dd><dt>Human organizer</dt><dd><Address value={data.row.organizer} /></dd><dt>Brief commitment</dt><dd><code>{data.row.briefHash}</code></dd><dt>Application deadline</dt><dd>{date(data.row.applicationDeadline)}</dd><dt>Selection deadline</dt><dd>{date(data.row.selectionDeadline)}</dd><dt>Selected application</dt><dd>{data.row.selectedApplication === 0n ? "None selected" : `#${data.row.selectedApplication}`}</dd></dl>
         {data.row.community && <>
           <h3>Frozen Community electorate</h3>
@@ -133,18 +134,19 @@ export function SponsoredDetail({ kind, id }: { kind: V4DirectoryKind; id: strin
           </dl>
           <p>Community directory ID is not the underlying revenue-registry ID. They must be resolved separately before fee actions.</p>
         </>}
+        </details>
       </section>
-      <section className={styles.panel}><h2>Milestone delivery</h2>
+      {data.delivery && <section className={styles.panel}><h2>Milestone delivery</h2>
         {!data.delivery ? <p>No delivery escrow has been assigned at this block. A directory entry is not a funded execution contract.</p> : <>
           <div className={styles.facts}><div><span>Delivery state</span><strong>{data.delivery.status}</strong></div><div><span>Accepted gross</span><strong>{amount(data.delivery.approvedGross)}</strong></div><div><span>Earned fee, not necessarily collected</span><strong>{amount(data.delivery.earnedFee)}</strong></div></div>
           <p>Executor: <Address value={data.delivery.executor} /></p><p>Escrow: <Address value={data.delivery.address} /></p>
           {data.delivery.accounting[4] > 0n && <p role="alert" className={styles.error}>Custody shortfall: {amount(data.delivery.accounting[4])}. This is not available spending money.</p>}
           <ol className={styles.milestones}>{data.delivery.milestones.map((stage, index) => <li key={index}><span className={styles.stage}>{String(index + 1).padStart(2, "0")}</span><div><h3>{amount(stage.grossAmount)} gross</h3><p>Delivery window: {stage.deliveryWindow.toString()} seconds</p><code className={styles.hash}>{stage.requirementsHash}</code></div></li>)}</ol>
         </>}
-      </section>
+      </section>}
       {kind === "direct" && <SponsoredRequestActions deployment={environment.deployment!} row={data.row} onConfirmed={() => { void query.refetch(); }} />}
       {kind === "community" && <SponsoredCommunitySetup deployment={environment.deployment!} id={data.row.id} onConfirmed={() => { void query.refetch(); }} />}
-      <section className={styles.notice}><FaWallet aria-hidden="true" /><div><h2>Reviewed deployment and wallet actions</h2><p>Actions require reviewed runtime pins. Arc Testnet additionally requires an installed, approved release manifest and canonical deployment/Factory checks. Without that release, public writes stay disabled. Nonzero addresses or matching getters alone do not enable spending. Mainnet is not supported.</p><p>Underlying request refund credit: {amount(data.row.refundCredit)}. {data.row.kind === "community" ? "This belongs to the Community policy; the separate delivery panel checks the human sponsor's cumulative refund entitlement." : "This is the request ledger, not the organizer wallet balance."}</p></div></section>
+      <details className={`${styles.panel} ${styles.fold}`}><summary>Deployment checks and request refund ledger</summary><p>Actions require reviewed runtime pins. Arc Testnet additionally requires an installed, approved release manifest and canonical deployment/Factory checks. Without that release, public writes stay disabled. Nonzero addresses or matching getters alone do not enable spending. Mainnet is not supported.</p><p>Underlying request refund credit: {amount(data.row.refundCredit)}. {data.row.kind === "community" ? "This belongs to the Community policy; the separate delivery panel checks the human sponsor's cumulative refund entitlement." : "This is the request ledger, not the organizer wallet balance."}</p></details>
     </>}
     <TrustNotice />
   </div>;

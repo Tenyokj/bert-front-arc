@@ -17,6 +17,33 @@ a public delivery pilot or mainnet safety. Frontend PR #63 remains a draft.
 
 ## Routes And Scope
 
+### Application And Agreement Workflow
+
+The organizer defines the brief and maximum budget. An applicant proposes the
+exact ordered milestones, gross amounts and delivery windows. Selection binds
+that entire application; the executor cannot authorize its own payment or change
+the selected schedule. Executor acceptance starts the first delivery deadline.
+Organizer-defined immutable milestone templates would be a different contract
+policy, not a cosmetic form change.
+
+`Preview application` validates the document and simulates the exact submission.
+It does not submit a transaction. The review panel receives focus and shows the
+readable proposal, agreement and ordered stages. Download the action intent,
+check its terms, acknowledge the backup and explicitly submit with the applicant
+wallet. Share the downloaded document with the organizer: a hash is not a text store.
+
+Amounts trim surrounding whitespace only; ambiguous formats and excess precision
+are still rejected without rounding. Field errors are visible beside the amount;
+preflight errors appear near the form, not only after unrelated settlement tools.
+The request page separates applications, selection, acceptance and delivery,
+keeps deadlines visible and folds technical provenance. A wallet's existing
+application slot is read independently of the visible candidate page. Unknown
+transaction outcomes stay visible and locked until exact receipt recovery.
+
+This client-only UX change does not alter contracts, fixed terms, budget or the
+main candidate's disabled public-write flag. Local browser evidence is not a
+completed public pilot.
+
 - `/v4`: Organizer/Jury directory and separate Community directory, six entries per page.
 - `/v4/requests/direct/:id`: a revenue-registry request and its selected delivery escrow.
 - `/v4/requests/community/:id`: a Community policy, underlying request and delivery escrow.

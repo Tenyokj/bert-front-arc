@@ -51,8 +51,9 @@ function text(value: unknown, min: number, max: number): string {
   return value.trim();
 }
 export function milestoneAmount(value: string): bigint {
-  if (!/^(0|[1-9]\d{0,71})(\.\d{1,6})?$/.test(value)) throw new Error("Each stage needs an exact positive USDC amount, at most six decimals.");
-  const amount = parseUnits(value, 6);
+  const decimal = value.trim();
+  if (!/^(0|[1-9]\d{0,71})(\.\d{1,6})?$/.test(decimal)) throw new Error("Use a positive USDC amount with a decimal point and at most six decimals, for example 0.30.");
+  const amount = parseUnits(decimal, 6);
   if (amount <= 0n || amount >= 2n ** 256n) throw new Error("Stage amount exceeds uint256 or is zero.");
   return amount;
 }
@@ -224,10 +225,11 @@ export async function readContest(client: V4ReadClient, deployment: V4Deployment
   const threshold = uint(await client.readContract({ ...at, functionName: "threshold" }));
   const ballot = actor ? uint(await client.readContract({ ...at, functionName: "selectionBallots", args: [actor] })) : 0n;
   const juror = actor ? await client.readContract({ ...at, functionName: "isJuror", args: [actor] }) : false;
+  const ownApplication = actor ? uint(await client.readContract({ ...at, functionName: "applicationOf", args: [actor] })) : 0n;
   if (typeof juror !== "boolean") throw new Error("Jury permission could not be read.");
   const finalHeader = await client.getBlock({ blockNumber: detail.block });
   if (header.number !== detail.block || header.timestamp !== detail.timestamp || header.hash !== detail.blockHash || finalHeader.hash !== detail.blockHash || await client.getChainId() !== deployment.chainId) throw new Error("Contest snapshot changed; refresh before deciding.");
-  return { ...detail, candidates, page, pages, threshold, ballot, juror };
+  return { ...detail, candidates, page, pages, threshold, ballot, juror, ownApplication };
 }
 
 function normalizedDocument(value: string) {
