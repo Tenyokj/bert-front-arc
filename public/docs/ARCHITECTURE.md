@@ -1,17 +1,23 @@
 # Architecture Overview
 
-BERT combines global stablecoin funding, isolated Community governance and a local
+BERT combines global stablecoin funding, isolated Community governance and a
 sponsored-work layer. It is not one contract, one Treasury or one permission model.
 Some infrastructure is upgradeable; individual V3 Communities, V4 orders and the
 revenue distributor are immutable and retain their deployed terms.
 
-**Architecture inventory updated 5 December 2026; no fresh public-health check.**
+**Publication update, 12 December 2026:** V4 contracts, Graph and main client are
+published on Arc Testnet. See [the release record](V4-ARC-TESTNET-RELEASE.md).
+The detailed inventory below retains its 5 December design scope; descriptions
+of V4 as local or unpublished are historical. The new snapshot Factory does not
+upgrade existing Communities. No architecture diagram is a live-health check.
+
+**Historical inventory, 5 December 2026:**
 Recorded public Arc Testnet layers are **V2.4** (with retained V2.3 grant rules) and
 **V3.2.1**. **V4** and its new full historical Membership/origin path have completed
 [local contract acceptance](V4-CONTRACT-ACCEPTANCE.md) and
 [bounded local client/indexer QA](V4-CLIENT-QA.md), not public deployment.
 See [current releases](CURRENT-RELEASE.md) and the
-[complete ecosystem diagram in README](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/README.md#complete-bert-ecosystem-architecture).
+[complete ecosystem map](ECOSYSTEM-MAP.md).
 
 ## Ecosystem Inventory
 
@@ -32,7 +38,9 @@ See [current releases](CURRENT-RELEASE.md) and the
 
 These are component/data/authority maps with explicitly labelled asset paths, not
 sequence diagrams or proof that arbitrary deployments are correctly configured.
-The README contains the combined large map; these views keep each layer readable.
+The [separate ecosystem map](ECOSYSTEM-MAP.md) contains the combined large diagram;
+the [README overview](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/README.md#bert-ecosystem-overview) and these layer views
+keep the introduction readable.
 
 ### V2.4: Global Funding And Revenue
 

@@ -40,12 +40,12 @@ export default function LandingPage() {
             </div>
             <div className={styles.heroAside}>
               <span className={styles.asideAccent} aria-hidden>+</span>
-              <p>One protocol.<br /><strong>Two funding and governance layers.</strong></p>
-              <p>Global funding rounds or your own Community. Clear voting rules, isolated community treasuries, and execution you can follow onchain.</p>
+              <p>One protocol.<br /><strong>Three paths from decisions to delivery.</strong></p>
+              <p>Global funding, independent Communities and sponsored work. Distinct decision rules, isolated budgets, and execution you can follow onchain.</p>
               <Link href="/v3">Explore Communities <FiUsers aria-hidden /></Link>
             </div>
             <div className={styles.heroMetrics} aria-label="Protocol facts, not live activity totals">
-              <article><FiLayers aria-hidden /><span>Connected layers</span><strong>02<span> / V2 + V3</span></strong><p>Global funding and independent Communities.</p></article>
+              <article><FiLayers aria-hidden /><span>Connected layers</span><strong>03<span> / V2 + V3 + V4</span></strong><p>Global funding, Communities and sponsored work.</p></article>
               <article><FiShield aria-hidden /><span>Backer-reviewed V2 grants</span><strong>20<span> / </span>40<span> / </span>40</strong><p>Initial funding. Progress review. Delivery review.</p></article>
               <article><FiEye aria-hidden /><span>Funding asset</span><strong>USDC</strong><p>Test stablecoins. No investor shares or promised yield.</p></article>
               <article><FiCode aria-hidden /><span>Protocol source</span><strong>Open<span> / GPL-3.0</span></strong><p>Read the contracts, tests and known limitations.</p></article>

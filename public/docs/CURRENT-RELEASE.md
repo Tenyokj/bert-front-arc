@@ -1,7 +1,7 @@
 # Current Release and Payout Modes
 
 This is the current integration summary for **BERT V2.4 rollout (revenue policy active)** with retained V2.3 grant rules, **Community Layer
-V3.2.1**, and **Console V0.1.0 Beta** on **Arc Testnet, chain ID 5042002**.
+V3.2.1**, **V4 Sponsored Requests**, and **Console 0.2.0-beta.0** on **Arc Testnet, chain ID 5042002**.
 Protocol-layer versions are independent of each contract's `@custom:version`.
 The [deployment manifest](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/deployments/arc-testnet-v3.json) identifies addresses;
 the [documentation audit](DOCUMENTATION-AUDIT-2026-10-24.md) records verification.
@@ -9,6 +9,29 @@ the [documentation audit](DOCUMENTATION-AUDIT-2026-10-24.md) records verificatio
 **Current releases: V2.4, installed on Arc Testnet November 24, 2026 with revenue activated November 27, 2026; Community Layer V3.2.1, deployed October 25, 2026.**
 See [receipt-backed release evidence](V3.2.1-ARC-TESTNET-RELEASE.md).
 See [version scopes](V3.2-RELEASE.md).
+
+## V4 Sponsored Requests - 12 December 2026
+
+V4 infrastructure, isolated Graph and the main dApp are public on Arc Testnet.
+The owner approved main-site wallet actions for the reviewed deployment only;
+frontend PR63 is merged and its production deployment is Ready. See the
+[V4 release record](V4-ARC-TESTNET-RELEASE.md),
+[public deployment pins](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/deployments/arc-testnet-v4.json) and
+[acceptance by environment](V4-ARC-ACCEPTANCE.md).
+
+Organizer, fixed Jury and full-snapshot Community modes select an applicant and
+review immutable milestones. An accepted stage charges 3% of its gross, all to
+the existing RevenueTreasury. Applications and refunds have no protocol fee.
+This is separate from V2.4's 20% share of eligible earned round fees.
+Existing V2/V3 settings and old Community contracts are not migrated.
+
+Public Organizer order 1 settled 1 test USDC: 0.776 executor, 0.024 Treasury,
+0.20 sponsor refund, with zero remaining order custody/credits. Jury/Community
+acceptance used a disposable native Arc fork (127 local transactions, 39 checks),
+not public Jury/Community pilots. No further manual pilot is required by the
+owner's accepted plan. This is not an audit, arbitration or mainnet approval.
+
+## Retained V2.4 And V3.2.1 Releases
 
 **Confirmed rollout, 24 November 2026:** FundingPool 2.0.0 is installed at the
 existing proxy and immutable ProtocolRevenueTreasury 1.0.0 is deployed. All three

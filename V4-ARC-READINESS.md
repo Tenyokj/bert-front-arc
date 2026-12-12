@@ -1,8 +1,11 @@
 # V4 Arc Testnet: Infrastructure And Client Readiness
 
-Status: **12 December 2026, public Organizer pilot complete; main-site Arc signing approved, publication pending**.
-Jury/Community native-fork checks passed. Final V4 release and main-site client
-publication remain pending; this is not mainnet approval.
+Status: **12 December 2026, main-site client published on Arc Testnet**.
+Frontend PR63 is merged at `5cb4f63796c1010e3dee3c3e18ec69be03ff360b`;
+production `dpl_6HUgcxCW2JFVu9fEdP6y1aARobhu` is Ready at
+https://bertdao.vercel.app. Public Organizer and native-fork Jury/Community
+acceptance remain separate scopes. See [the Core release record](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/docs/V4-ARC-TESTNET-RELEASE.md).
+This is not mainnet approval.
 
 ## Completed Public Infrastructure
 
@@ -14,7 +17,7 @@ publication remain pending; this is not mainnet approval.
   Factory/ProxyAdmin-owner checks remain unchanged; mainnet is rejected.
 - The isolated V4 Graph is deployed and responds without indexing errors.
 - Console [PR #8](https://github.com/Tenyokj/bert-console-arc/pull/8) is merged.
-  Frontend [PR #63](https://github.com/Tenyokj/bert-front-arc/pull/63) remains a draft.
+  Frontend [PR #63](https://github.com/Tenyokj/bert-front-arc/pull/63) is merged and deployed.
 - Old Factories, existing Communities and the FundingPool allowlist are unchanged
   by this client work. No wallet or private key is used by the readiness check.
 
@@ -98,9 +101,12 @@ First run, 11 December at 19:03:53 UTC:
    these automated checks instead of additional manual public pilots. They are
    not public Jury/Community or MetaMask/browser acceptance. Core evidence:
    `docs/V4-ARC-ACCEPTANCE.md` and its linked public/fork JSON reports.
-4. Finalize PR 63 with the now-approved main-site signing, update the public docs
-   and publish the final release/status. Do not relabel local mock-token or fork
-   runs as public receipts. No new manual wallet pilot is required by this plan.
+4. Main-site publication is complete. 324 frontend tests, production build and
+   TypeScript, targeted lint and landing browser checks at 1440/390/320 px passed.
+   A public guest smoke checked the interactive V4 tab, configured /v4 and the
+   unchanged wallet connector, not another wallet/payment pilot. Documentation
+   and GitHub release are recorded separately. Do not relabel fork runs as public
+   receipts. No new manual wallet pilot is required by this plan.
 
 There is no built-in arbitration. An accepted milestone charges 3% of its gross
 budget; all earned V4 fees go to the fixed Treasury, separately from the V2.4

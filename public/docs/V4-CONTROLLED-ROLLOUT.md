@@ -1,5 +1,12 @@
 # V4 Controlled Arc Testnet Rollout
 
+**Later status, 12 December:** infrastructure is deployed; see
+[public Organizer and native-fork acceptance](V4-ARC-ACCEPTANCE.md).
+The main client is published with explicit Arc-only signing approval; see
+[the release record](V4-ARC-TESTNET-RELEASE.md).
+The tooling/rehearsal status below preserves the pre-deployment record.
+It does not describe the current infrastructure as undeployed.
+
 Status: **local deployment tooling and rehearsal, client update 10 December 2026**.
 No public V4 infrastructure, transaction, Studio endpoint or release is established
 by this document. The public client release remains gated separately below.
@@ -122,7 +129,11 @@ accepts it only if every intent field matches. A reverted/foreign/reorganized
 receipt, changed dependency, external nonce consumption or fingerprint drift
 stops for manual review. A partial deployment is not a successful release.
 
-## Public Release Gates Still Open
+## Historical Pre-Deployment Release Gates
+
+The following checklist is retained as the rollout plan, not an instruction to
+repeat completed sends or to disable the now-approved client. Current completion
+and explicitly unperformed public pilot scopes are in the release record above.
 
 The separate [snapshot creation and Member client](V4-SNAPSHOT-CREATION-CLIENT.md)
 now passes bounded local three-transaction setup and authenticated UI Member

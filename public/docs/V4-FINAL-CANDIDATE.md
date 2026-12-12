@@ -1,5 +1,11 @@
 # V4 Final Candidate - 10 December 2026
 
+**Later status, 12 December:** [Arc acceptance](V4-ARC-ACCEPTANCE.md) records the
+deployed infrastructure, public Organizer settlement and automated native-fork
+Jury/Community checks. The 10 December report and pending-rollout statements
+below are historical, not the current publication status. Main-client publication
+is complete; use the [V4 release record](V4-ARC-TESTNET-RELEASE.md) for publication status.
+
 Latest gate decision: [restricted testnet exception and further remediation](V4-DEPENDENCY-DECISIONS-2026-12-10.md).
 The dependency decision is conditionally accepted for this exact Arc Testnet
 candidate, not mainnet, real assets or public transaction authorization.
