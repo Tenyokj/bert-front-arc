@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SiteFrame } from "@/components/site/SiteFrame";
+import { V4Guide } from "@/components/site/V4Guide";
 
 export default function OnChainVotesPage() {
   return (
@@ -25,6 +26,7 @@ export default function OnChainVotesPage() {
           </aside>
 
           <main className="space-y-12 border-t border-white/12 pt-8">
+            <V4Guide topic="voting" />
             <section id="definition" className="space-y-4">
               <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">What “On-chain Votes” Means</h2>
               <p className="text-base leading-relaxed text-slate-700 dark:text-slate-200">

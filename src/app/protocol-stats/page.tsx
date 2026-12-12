@@ -18,6 +18,7 @@ import { communityContracts, communityFactoryAbi } from "@/lib/community-contrac
 import { SiteFrame } from "@/components/site/SiteFrame";
 import { fetchAllIdeasFromSubgraph, hasSubgraphConfigured } from "@/lib/subgraph";
 import { USDC_DECIMALS } from "@/lib/dapp-onchain";
+import { ProtocolMetrics } from "@/components/site/ProtocolMetrics";
 
 function formatUsdc(value?: bigint) {
   if (value === undefined) return "—";
@@ -238,8 +239,8 @@ export default function ProtocolStatsPage() {
               core contracts so you do not need to open each dApp screen to validate protocol state.
             </p>
             <p className="mt-2 max-w-4xl text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-              Direct contract reads, with an indexed fallback for the idea count. Reads are independent, not one atomic
-              block snapshot. A dash means a value is not available; it never means zero. Community counts cover only the configured active Factory.
+              Activity cards use a pinned block and include configured historical Factories. Technical reads below are independent, not one atomic
+              block snapshot, with an indexed fallback for the idea count. A dash never means zero. The separate technical Community counter covers only the configured active Factory.
             </p>
             <div className="metrics-toolbar">
               <p role="status"><FiDatabase aria-hidden />{poolReadFailed ? "Pool read unavailable. Other reads may still succeed." : !contracts.fundingPool ? "Pool address not configured." : poolLoading ? "Reading the configured testnet contracts…" : `Pool read received ${new Date(poolReadAt).toLocaleTimeString("en-GB")}`}</p>
@@ -252,6 +253,7 @@ export default function ProtocolStatsPage() {
             </div>
           </section>
 
+          <ProtocolMetrics />
           <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <article className="rounded-xl border border-white/15 bg-white/[0.03] p-4">
               <p className="text-xs uppercase tracking-[0.18em] text-slate-500">Recorded Pool Custody</p>

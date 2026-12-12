@@ -1,0 +1,104 @@
+"Observed events only. Not a claim of complete history, wallet count or paid-out Treasury income."
+type V4Index @entity(immutable: false) {
+  id: ID!
+  chainId: BigInt!
+  registry: Bytes!
+  firstObservedBlock: BigInt!
+  updatedAtBlock: BigInt!
+  observedRequests: BigInt!
+  observedCompleted: BigInt!
+  observedApprovedGross: BigInt!
+  observedExecutorWithdrawn: BigInt!
+  observedFeesCollected: BigInt!
+  observedFeesForwarded: BigInt!
+  coverage: String!
+}
+
+"End-of-event-block RPC state; nullable fields and complete=false mean a read failed. Not per-log intermediate state."
+type V4ContractState @entity(immutable: false) {
+  id: ID!
+  chainId: BigInt!
+  root: Bytes!
+  address: Bytes!
+  kind: String!
+  directoryId: BigInt
+  request: Bytes
+  communityPolicy: Bytes
+  humanOrganizer: Bytes
+  requestHash: Bytes
+  organizer: Bytes
+  executor: Bytes
+  sponsor: Bytes
+  usdc: Bytes
+  community: Bytes
+  consent: Bytes
+  feeReceiver: Bytes
+  decisionAuthority: Bytes
+  status: Int
+  applicationCount: BigInt
+  selectedApplication: BigInt
+  deliveryEscrow: Bytes
+  reservedBudget: BigInt
+  refundCredit: BigInt
+  budget: BigInt
+  remainingBudget: BigInt
+  approvedGross: BigInt
+  earnedFee: BigInt
+  feeBps: BigInt
+  totalCredits: BigInt
+  currentMilestone: BigInt
+  reviewId: BigInt
+  proofHash: Bytes
+  deliveryDeadline: BigInt
+  reviewDeadline: BigInt
+  originalPopulation: BigInt
+  excludedPopulation: BigInt
+  eligiblePopulation: BigInt
+  threshold: BigInt
+  snapshotBlock: BigInt
+  processedApplications: BigInt
+  electorateSealed: Boolean
+  funded: Boolean
+  refundedToOrganizer: BigInt
+  organizerRefundEntitlement: BigInt
+  policyHash: Bytes
+  consentHash: Bytes
+  expiresAt: BigInt
+  requiredApprovals: BigInt
+  consumed: Boolean
+  complete: Boolean!
+  discoveredAtBlock: BigInt!
+  updatedAtBlock: BigInt!
+  updatedAt: BigInt!
+}
+
+type V4Application @entity(immutable: false) {
+  id: ID!
+  request: Bytes!
+  applicationId: BigInt!
+  executor: Bytes!
+  proposalHash: Bytes!
+  agreementHash: Bytes!
+  scheduleHash: Bytes!
+  price: BigInt!
+  withdrawn: Boolean!
+  blockNumber: BigInt!
+}
+
+"Exact transaction/log provenance. Parameters are ordered typed ABI strings, not retrieved offchain briefs."
+type V4Event @entity(immutable: true) {
+  id: ID!
+  chainId: BigInt!
+  root: Bytes!
+  contract: Bytes!
+  contractKind: String!
+  name: String!
+  parameterNames: [String!]!
+  parameterTypes: [String!]!
+  parameterValues: [String!]!
+  transactionHash: Bytes!
+  logIndex: BigInt!
+  blockNumber: BigInt!
+  blockHash: Bytes!
+  timestamp: BigInt!
+}

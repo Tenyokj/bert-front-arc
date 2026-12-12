@@ -1,5 +1,27 @@
 # Dependency Security Update - 2026-10-24
 
+## 2026-12-10 - Later Review And Restricted Testnet Decision
+
+The owner accepted the exact reviewed residual risks for Arc Testnet only, with
+no mainnet/real assets, reviewed configs/URLs and no keys in CI/unreviewed code.
+See [current decision and limits](public/docs/V4-DEPENDENCY-DECISIONS-2026-12-10.md).
+The fresh frontend audit reports 0 Critical / 18 High / 21 Moderate (39 total):
+one additional ancestor package entry, no new underlying advisory URL. Zod and
+the URI decoder remain open. No frontend dependency or connector changed in
+this follow-up; the Core Mocha migration is separate. This is not send permission.
+
+## 2026-12-10 - V4 Candidate Transport And Build Patches
+
+Viem is now 2.58.11; RainbowKit 2.2.11, Wagmi 2.19.5, React and Next are unchanged.
+Same-major overrides install cross-spawn 7.1.1, ws 8.23.1/7.5.14 and
+follow-redirects 1.16.3. Current frontend audit: 0 Critical, 17 High, 21 Moderate
+(38 package findings). Legacy Zod and URI decoder chains remain open, not
+suppressed. See [cross-repository evidence and limits](public/docs/V4-DEPENDENCY-PATCH-2026-12-10.md).
+322 tests and the production Organizer/Jury browser scenarios passed locally.
+The design regression guard pins exact reviewed package/lockfile hashes instead
+of exempting all dependency changes. No wallet-library migration or public send.
+Earlier dated snapshots below describe their own historical version sets.
+
 ## 2026-11-24 - Next.js Patch for the V2.4 Client Candidate
 
 Next.js and eslint-config-next are pinned to **16.4.6**, replacing 16.4.3.

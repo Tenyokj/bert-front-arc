@@ -1,11 +1,184 @@
 # Architecture Overview
 
-BERT is a modular, upgradeable, stablecoin-native grant allocation protocol built around proposal intake, round-based capital signaling, controlled treasury accounting, and milestone-based payout release.
+BERT combines global stablecoin funding, isolated Community governance and a local
+sponsored-work layer. It is not one contract, one Treasury or one permission model.
+Some infrastructure is upgradeable; individual V3 Communities, V4 orders and the
+revenue distributor are immutable and retain their deployed terms.
 
-Current public layers are V2.3 and V3.2 on Arc Testnet. This document's global
-funding flow describes V2.3; legacy reviewer rounds retain their snapshotted
-30/40/30 behavior. See [current release and payout modes](CURRENT-RELEASE.md)
-and the [V3.2 module architecture](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/V3/README.md).
+**Architecture inventory updated 5 December 2026; no fresh public-health check.**
+Recorded public Arc Testnet layers are **V2.4** (with retained V2.3 grant rules) and
+**V3.2.1**. **V4** and its new full historical Membership/origin path have completed
+[local contract acceptance](V4-CONTRACT-ACCEPTANCE.md) and
+[bounded local client/indexer QA](V4-CLIENT-QA.md), not public deployment.
+See [current releases](CURRENT-RELEASE.md) and the
+[complete ecosystem diagram in README](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/README.md#complete-bert-ecosystem-architecture).
+
+## Ecosystem Inventory
+
+| Area | Components and responsibility | Status / boundary |
+| --- | --- | --- |
+| Access | Website, informational pages, documentation, whitepaper, dApp and user wallet | Products are not custodians; wallet submits signed transactions |
+| Verification | Backend, World proof/nullifier binding path, PoPVerifier | Public Arc Demo is not proof of personhood; production identity policy is separate |
+| Global funding | IdeaRegistry, VotingSystem, FundingPool, GrantManager | Recorded public V2.4; retained V2.3 and legacy round policies |
+| Global services | RolesRegistry/RolesAware, ReputationSystem, VoterProgression | V2 authority/outcome signals, not universal V3/V4 permissions |
+| Community governance | Factory, Hub, AdminActions, module deployers, Membership, Proposal, Voting, WinnerSnapshot, MilestoneManager, Treasury | Recorded public V3.2.1; older immutable instances retain their rules |
+| Historical electorate | New snapshot Membership helper/module, matching Factory, genuine Hub origin | Local new-Community path; does not add past history to public Communities |
+| Sponsored work | Canonical revenue registry, request, Organizer/Jury/Community policies, delivery escrow, router | Local V4 candidate; no public roots or arbitration |
+| Earned revenue | Immutable ProtocolRevenueTreasury and fixed payees | Public V2.4 contract; V4 routing into it is tested locally, not publicly installed |
+| Read models | V2/V3 Graph subgraphs, client GraphQL routes, Console, direct RPC reads | Existing read surfaces; V4 indexing/client integration is pending |
+| Operations | Proxy administrations, system roles, Factory/helper configuration, manifests and explorer sources | Distinct powers; matching getters or a diagram do not authenticate a deployment |
+
+## Detailed Layer Diagrams
+
+These are component/data/authority maps with explicitly labelled asset paths, not
+sequence diagrams or proof that arbitrary deployments are correctly configured.
+The README contains the combined large map; these views keep each layer readable.
+
+### V2.4: Global Funding And Revenue
+
+```mermaid
+flowchart LR
+    builder["Builder"] -->|proposal and author bond| ideas["IdeaRegistry"]
+    voters["Voters"] -->|one refundable pledge per round| voting["VotingSystem"]
+    verifier["PoPVerifier"] -.->|configured gates| voting
+    verifier -.-> ideas
+    ideas -->|lock bond| pool["FundingPool<br/>USDC custody and separate liabilities"]
+    voting -->|record pledges and settle viable winner| pool
+    voting -->|idea outcome| ideas
+    ideas --> reputation["ReputationSystem"]
+    voting --> reputation
+    voting -->|individual winning participation claim| progression["VoterProgression"]
+    progression -->|authorized V2 role grant| roles["RolesRegistry / RolesAware"]
+    roles -.->|global V2 checks| pool
+    voting -.->|winner and stored round policy| grants["GrantManager"]
+    backers["Eligible winning backers<br/>or legacy reviewers"] -->|proof decisions| grants
+    grants -->|authorized staged payouts| pool
+    pool -->|net grant 20/40/40 or legacy 30/40/30| builder
+    pool -->|defined original-owner refunds| voters
+    pool -->|earned V2 entitlement; Treasury collect| treasury["ProtocolRevenueTreasury"]
+    treasury -->|release fixed share| payee["Immutable payees"]
+```
+
+V2.4's approved 2000-bps share means **20% of eligible earned fee**, not 20% of
+deposits or grant principal. The retained fee share remains reserve. Old rounds keep
+their original policy; reserve-funded top-ups do not enlarge eligible team revenue.
+FundingPool separately protects bonds, pledges, refunds, grants and pending revenue.
+Policy changes require 48-hour notice; normal user actions do not wait 48 hours.
+
+### V3.2.1: Per-Community Authority And Custody
+
+```mermaid
+flowchart TB
+    factory["CommunityFactory proxy"] --> helpers["Treasury and module deployers"]
+    factory --> hub["Immutable CommunityHub<br/>configuration and module addresses"]
+    helpers -->|construct per-instance contracts| modules["Membership / Proposal / Voting / Milestone modules"]
+    hub -.->|linked protected actions| admin["CommunityAdminActions<br/>local Admin quorum"]
+    hub --> membership["CommunityMembershipModule<br/>verification, stake and exit"]
+    hub --> proposals["CommunityProposalModule<br/>Admin / Member proposals and validation"]
+    hub --> voting["CommunityVotingModule<br/>binary / slate USDC-backed decisions"]
+    hub --> manager["CommunityMilestoneManager 2.0.1"]
+    hub --> treasury["CommunityTreasury<br/>isolated stake / voting / execution / refunds"]
+    membership -.->|local permissions| proposals
+    proposals -->|validated candidates| voting
+    voting -->|seal winning supporters| winner["CommunityWinnerSnapshot"]
+    winner -.->|eligible proof reviewers, not all Members| manager
+    admin -.->|explicit quorum for each transfer| manager
+    voting -->|settlement and execution reservation| treasury
+    manager -->|tranche or unpaid-budget refund instructions| treasury
+    treasury -->|20/40/40 approved transfers| executor["Fixed execution recipient<br/>excluded from its proof review"]
+    treasury -->|defined refunds / member withdrawals| participants["Original entitled addresses"]
+    treasury -->|defined inflows from approved active Community only| pool["V2 FundingPool reserve"]
+```
+
+Factory upgrades do not rewrite old Hubs/Managers. Original V3.1 self-review behavior
+and original V3.2 correction-deadline defects remain in historical instances.
+V3.2.1 is the recorded new-Community hotfix path. See [V3 source architecture](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/V3/README.md)
+and [authority map](AUTHORITY-MAP.md). The V4 snapshot path requires new matching
+infrastructure; it does not silently reconfigure this public Factory.
+
+### V4: Three Modes And Isolated Delivery - Local Only
+
+```mermaid
+flowchart TB
+    organizer["Human organizer<br/>full budget, not Community Treasury money"]
+    root["SponsoredRevenueRequestRegistry<br/>fixed USDC / rate / reciprocal router"]
+    request["SponsoredRequest<br/>applications, deadline and selected price"]
+    organizer -->|create / fund Organizer or Jury request| root
+    root --> request
+    applicants["Competing applicants"] --> request
+    direct["Organizer mode<br/>fixed sponsor selects and reviews"] --> request
+    jury["SponsoredJuryPolicy<br/>fixed independent roster, strict majority"] -->|Jury selection| request
+    directory["SponsoredCommunityRequestRegistry<br/>pins genuine origin and underlying root"] --> policy["SponsoredCommunityRequest<br/>full historical Member cohort<br/>strict majority, minimum 3"]
+    directory -.-> root
+    origin["CommunitySnapshotHubDeployer<br/>actual Hub creation / Factory activation<br/>new matching Factory and pinned helpers"] --> history["CommunityMembershipSnapshotModule<br/>complete past eligible address/count checkpoints"]
+    directory -.->|authenticated origin root| origin
+    history -.->|one past cohort for entire order| policy
+    policy --> consent["SponsoredCommunityConsent<br/>current Admin quorum on exact terms<br/>role nonce, revocation and expiry"]
+    organizer -->|fund after consent| policy
+    policy -->|policy owns underlying request, not the human sponsor| request
+    exclusions["Organizer, fee receiver, all applicants forever<br/>and every fixed ultimate Treasury payee excluded<br/>related wallets are not automatically detected"] -.-> policy
+    exclusions -.->|conflicted Jury roster rejected| jury
+    request -->|pinned escrow / Jury constructor helpers| delivery["SponsoredMilestoneEscrow<br/>selected gross prefunded, executor accepts<br/>1-8 fixed stages, one correction, bounded expiry"]
+    direct -->|Organizer proof acceptance| delivery
+    jury -->|Jury proof decision| delivery
+    policy -->|Member-approved proof decision| delivery
+    delivery -->|irrevocable accepted net credits| executor["Executor<br/>fixed-payee pull withdrawal"]
+    request -->|selection savings| refund["Original human organizer refund"]
+    delivery -->|only unapproved terminal remainder via request / policy| refund
+    delivery -->|earned fee credit, never refund principal| router["SponsoredFeeRouter<br/>collect canonical earned delta once<br/>then separately forward"]
+    root -.->|immutable reciprocal binding| router
+    router -->|all V4 fee, local integration| treasury["Existing ProtocolRevenueTreasury<br/>fixed-payee release tested locally"]
+```
+
+The Community wrapper owns an underlying ordinary Organizer request; that label
+does **not** give the human organizer a Member-vote override. Full past Membership
+is not V3's winning-supporter snapshot. Losing/withdrawn applicants stay excluded.
+
+The approved **testnet candidate** withholds 300 bps from accepted gross: 100 USDC
+accepted means 97 executor / 3 Treasury. There is no application/refund fee or
+automatic advance. An order agrees 1-8 milestones, not V2/V3's 20/40/40 schedule.
+Approval, executor claim, fee collection, forwarding and Treasury release are
+separate steps. A blocked fee receiver cannot retroactively revoke earned executor
+pay. No arbitration or guarantee of fair subjective acceptance is claimed.
+See [specification](V4-SPONSORED-REQUESTS-SPEC.md), [Community policy](V4-COMMUNITY-POLICY.md),
+[revenue](V4-PROTOCOL-REVENUE.md) and [local acceptance](V4-CONTRACT-ACCEPTANCE.md).
+
+### Products, Data And Verification
+
+```mermaid
+flowchart LR
+    website["Website / information pages"] --> dapp["dApp"]
+    website --> docs["Docs / whitepaper / source repositories"]
+    dapp --> wallet["User wallet"]
+    wallet -->|signed transaction| chain["Arc RPC and deployed contracts"]
+    chain -->|receipts / authoritative state| dapp
+    dapp -->|credential request| backend["Verification backend"]
+    world["World proof validation and durable nullifier binding<br/>separate production identity policy"] -.-> backend
+    backend -.->|signed attestation, not a spending transaction| wallet
+    wallet -->|submit payload| pop["Onchain PoPVerifier"]
+    pop -.->|configured gates| chain
+    chain -->|V2/V3 events| indexers["V2 / V3 subgraphs"]
+    indexers -.->|possibly lagging indexed read model| dapp
+    indexers -.-> console["Read-only Console"]
+    chain -.->|RPC custody, proxy slots and pause reads| console
+    website --> console
+    evidence["Metadata / solutions / proof content<br/>URI or hash, availability not guaranteed"] -.-> dapp
+    future["LOCAL: V4 UI / indexer / Console<br/>root-qualified provenance, claims and receipts<br/>public activation pending"] -.-> wallet
+    future -.->|local candidate indexed views| console
+```
+
+The backend signer is a trust dependency. Current Arc Demo access allows testing,
+not Sybil resistance. Console never needs the wallet or verification signer.
+Indexers cannot settle rounds or authorize payouts; a UI error cannot change a
+successful receipt. Endpoint versions/addresses belong to [release records](CURRENT-RELEASE.md),
+not an undated assertion of live health. V4 client/indexer integration is locally
+tested; [public activation and native pilot](V4-CONTROLLED-ROLLOUT.md) remain pending.
+
+## Detailed V2 Funding Reference
+
+The remaining sections describe the V2 funding subsystem, not global rules for
+all layers. New rounds keep V2.3 backer-governed 20/40/40; legacy reviewer rounds
+keep their snapshotted 30/40/30. V2.4 adds transparent accounting and earned revenue.
 
 The protocol is not just a “grant voting app”. It is a multi-layer system with:
 - a proposal registry layer
@@ -18,7 +191,7 @@ The protocol is not just a “grant voting app”. It is a multi-layer system wi
 
 The settlement asset is USDC. Proposal stake, vote commitments, treasury accounting, reserve accounting, and staged grant release are all denominated in USDC on Arc.
 
-## Contents
+### V2 Reference Contents
 1. Purpose
 2. Design Principles
 3. System Layers
@@ -64,8 +237,9 @@ Instead of distributing funds through an opaque or one-shot grant model, BERT V2
 2. State should have a single source of truth.
    Idea metadata lives in the idea registry, round data lives in the voting system, payout state lives in the grant manager, and treasury accounting lives in the funding pool.
 
-3. Permissions should be centralized.
-   Protocol roles and user roles are managed through a dedicated role registry rather than duplicated access logic in each module.
+3. Global V2 permissions should have one registry.
+   V2 roles are managed through a dedicated registry rather than duplicated access
+   logic. V3 Community roles and V4 order policies have separate scopes.
 
 4. Social trust should be mediated by protocol signals.
    Reputation and voter progression are separate service layers that react to protocol outcomes instead of being manually embedded into treasury logic.
@@ -114,7 +288,8 @@ Responsibilities:
 - record per-round and per-idea pledge capital
 - snapshot the successful-round fee at round opening
 - make losing, cancelled, and expired grant pledges refundable
-- move only finalized fees and slashed author bonds into protocol reserve
+- split eligible earned fees into separately earmarked V2.4 revenue and retained reserve
+- move slashed bonds and defined approved Community inflows into reserve, not team revenue
 - execute actual grant transfers when instructed
 
 ### 4. Grant Release Layer
@@ -317,7 +492,8 @@ Important flows:
 - pledge capital enters here during voting
 - grant payout leaves from here during claim and milestone release
 - losing pledges remain refundable rather than entering reserve
-- only finalized successful-round fees and slashed author bonds enter reserve
+- retained finalized fees, slashed bonds and defined Community inflows enter reserve
+- earmarked V2.4 earned revenue is separate from reserve and refundable liabilities
 - reserve can later be allocated back to an idea by admin action if needed
 
 Important notes:
@@ -354,7 +530,9 @@ Important notes:
 
 ## `RolesRegistryUpgradeable`
 
-Central permission authority for the entire protocol.
+Central permission authority for the global V2 subsystem, not every V3/V4 action.
+Community-local Admin/Validator/Member roles and fixed sponsored-order policies
+are separate. See the [authority map](AUTHORITY-MAP.md).
 
 System roles:
 - `VOTING_ROLE`
@@ -508,6 +686,7 @@ These balances are not interchangeable:
 - pledge capital is round-specific signaling capital and a refundable voter claim when its idea does not receive a live grant
 - pending fee is not reserve until it vests; V2.3 vests progressively with paid tranches, while legacy rounds finalize at claim
 - reserve is protected protocol-held value
+- V2.4 earned Treasury revenue is separately earmarked; it cannot be allocated as reserve
 - treasury deposits are general funding capacity
 
 ### Key Accounting Properties
@@ -631,7 +810,9 @@ This introduces human trust, but within bounded role-controlled surfaces.
 
 ## Upgradeability and Storage
 
-BERT uses proxy-based upgradeability for core modules.
+BERT uses proxy-based upgradeability for the global V2 modules and shared V3
+Factory infrastructure. This is not a universal property: individual Community
+contracts, the revenue distributor and V4 order policies/escrows are immutable.
 
 ### Upgrade Model
 - core modules are deployed behind upgradeable proxies

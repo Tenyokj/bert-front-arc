@@ -5,27 +5,89 @@
 
 The public web application for the BERT Protocol on Arc Testnet.
 
-It presents two on-chain protocol layers:
+It presents three on-chain protocol layers:
 
-- **BERT V2.3**: ideas, conditional pledges, rounds and winning-backer-reviewed 20/40/40 grants. Legacy rounds retain their stored 30/40/30 reviewer policy.
+- **BERT V2.4**: transparent Pool accounting and earned-fee revenue, retaining V2.3 ideas, conditional pledges and winning-backer-reviewed 20/40/40 grants. Legacy rounds retain their stored 30/40/30 reviewer policy.
 - **BERT V3.2 Community Layer**: independent modular Community Hubs with membership, validation, Binary/Slate voting, supporter-reviewed 20/40/40 execution plans, validator rewards and quorum-protected treasury actions.
+- **BERT V4 Sponsored Requests**: prefunded briefs, competing executor applications, Organizer/Jury/snapshot-Community decisions and immutable milestone escrows. Testnet-only; no built-in arbitration.
 
-**Community Layer V3.2.1 is deployed on Arc Testnet (25 October 2026).** V2 remains V2.3. New Communities use the V3.2.1 hotfix Factory and graph v3.2.1. Historical V3.2.0 Communities retain their original Manager correction-deadline defect. Original V3.1 Communities remain accessible with their immutable earlier policy. See [release scope](public/docs/V3.2-RELEASE.md).
+**Community Layer V3.2.1 is deployed on Arc Testnet (25 October 2026).** V2.4 revenue policy activation is recorded at block 74359134 on 27 November; this does not change V2.3 grant review. New Communities use the V3.2.1 hotfix Factory and graph v3.2.1. Historical V3.2.0 Communities retain their original Manager correction-deadline defect. Original V3.1 Communities remain accessible with their immutable earlier policy. V4 infrastructure and its isolated Graph are deployed on Arc Testnet; main-site wallet actions were approved on 12 December, subject to runtime and provenance checks. See [V4 readiness](V4-ARC-READINESS.md). See [release scope](public/docs/CURRENT-RELEASE.md).
 
 The deployed testnet app is available at [bertdao.vercel.app](https://bertdao.vercel.app). This repository contains only public client-side configuration and ABIs. Never put private keys, World ID signing keys, deployment keys, or Redis tokens in `NEXT_PUBLIC_*` variables.
 
-For read-only V2.3/V3.2 monitoring (including retained V3.1 Communities) and public GraphQL exploration, use [BERT Console V0.1.0 Beta](https://bertdao-console.vercel.app) ([source](https://github.com/Tenyokj/bert-console-arc)). It is a separate testnet product, not a wallet or transaction interface.
+For read-only V2.4/V3.2/V4 monitoring (including retained earlier Communities) and public GraphQL exploration, use [BERT Console](https://bertdao-console.vercel.app) ([source](https://github.com/Tenyokj/bert-console-arc)). It is a separate testnet product, not a wallet or transaction interface.
 
 ## Repository Map
+
+### V4 Client Publication
+
+**12 December 2026:** the owner approved enabling V4 wallet actions on the main
+site for Arc Testnet only. The installed manifest has `publicWritesApproved: true`;
+exact runtime, canonical creation and Factory/owner checks remain mandatory.
+Organizer order 1 was settled publicly. Jury/Community native-fork acceptance is
+separate, not public pilot evidence. Publication/deployment status is tracked in
+[current Arc readiness](V4-ARC-READINESS.md); a local commit alone is not a deployment.
+
+The V4 integration starts at `/v4`, with directory-qualified detail routes
+`/v4/requests/direct/:id` and `/v4/requests/community/:id`. Directory and details
+read confirmed state. With no explicit V4 deployment configuration,
+it shows an unavailable-deployment notice, not invented orders or a zero total.
+`/v4/create` now also prepares Organizer/Jury briefs and can create an unfunded
+draft on a runtime-pinned local chain or the approved Arc Testnet release. Direct request details
+also support separate exact approval/funding and free executor applications with
+ordered milestones, requiring reviewed registry AND token runtime pins. Unknown
+transaction outcomes are recovered read-only from saved exact intents. Mainnet
+writes are disabled. Organizer/Jury selection, application withdrawal
+and executor agreement acceptance/decline use the same guarded exact-intent
+controller. Milestone proof/review/correction, next-stage start, expiry, fixed-payee
+withdrawals/refunds and earned-fee collection/forwarding now share that journal.
+Community details now support exact current-Admin consent, separate sponsor funding
+and bounded complete applicant exclusions before electorate sealing, requiring two
+additional reviewed Community registry/origin runtime pins. `/v4/create/community`
+creates a separate unfunded policy with exact historical cutoff and Admin-consent
+expiry, never a Community Treasury withdrawal. Executors can submit a canonical
+1-8-stage application and withdraw their own entry during intake, without token
+approval or payment. Their slot stays used and their voting exclusion is permanent
+for this order. Members can inspect six applications per page, cast one final
+selection/reject-all ballot and separately execute full-electorate quorum. The
+selected executor can accept the exact agreement or decline, using the same
+shared recovery journal. Community proof/correction/review, full-cohort decision
+execution, explicit next-stage start, expiry, executor withdrawals, human-organizer
+policy refunds and earned-fee collection/forwarding now use that same journal.
+Arc Testnet actions require the approved manifest and successful release checks.
+See [V4 client integration](V4-CLIENT-INTEGRATION.md) for configuration, verification
+limits and the remaining source-verification, pilot and frontend publication work. Existing V2/V3
+routes and the wallet connector remain in place.
+
+### Activity And Information Pages
+
+Landing metrics are distributed before the protocol story and after the Console
+section. The same read-only block-pinned reader serves Protocol Metrics: actual
+Pool USDC custody, V2 ideas/created rounds, distinct ideas with an actual author
+payout, actual net V2 grant releases, all configured V3 Factory generations, and
+completed escrows in a configured V4 revenue directory (no double-counted Community
+directory). Completion means every stage approved, not every credit withdrawn.
+All aggregate scans must complete; more than 200 rounds/requests requires an indexed
+total and displays unavailable, not a page count. Missing V4 configuration is not zero.
+Snapshot time/block, scope and errors remain visible; no new public deployment is claimed.
+
+How It Works now maps the ecosystem and all three lifecycles. Developer, governance,
+voting, Treasury and FAQ pages distinguish V2.4/V3.2.1 from immutable V4.
+Dated security reviews retain their original scope. The dApp links to Circle's official test-USDC faucet:
+choose Arc Testnet. Desktop has a compact bottom island; mobile keeps it in document
+flow so it cannot cover transaction controls. No wallet action is bundled with it.
+
+### Paths
 
 | Path | Purpose |
 | --- | --- |
 | `src/app` | Next.js routes, including the V2 dApp and V3 Community Layer. |
 | `src/components` | Wallet, voting, Community, PoP and shared UI components. |
 | `src/lib` | Contract clients, ABIs, Graph queries and chain-aware data helpers. |
-| `src/abi` | V2 and V3 contract ABI artifacts used by the client. |
+| `src/abi` | V2/V3/V4 contract ABIs. |
 | `subgraph` | The existing V2 Graph subgraph. |
 | `subgraph-v3` | The separate V3 Graph subgraph. |
+| `subgraph-v4` | The separate sponsored-requests V4 Graph subgraph. |
 | `public/docs` | Generated copies of current Core documents, served as static Markdown downloads. |
 | `scripts` | Explicit maintenance scripts for synchronizing public V3 ABI artifacts. |
 

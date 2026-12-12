@@ -4,6 +4,14 @@ Reviewed on **2026-11-21**, against local Core base `7dbfac1`. This is a bounded
 source review plus the explicitly scoped read-only snapshot below, not an
 independent audit. No contract, role, signer, deployment or release was changed.
 
+**Local V4 addition, 3 December 2026:** the canonical revenue path snapshots all
+fixed Treasury payees and bars them from the selection/delivery Jury and Community
+Member ballots. Community exclusions also adjust the historical denominator once
+and are committed in Admin consent. This does not revoke a payee's ability to work,
+sponsor, or give Admin consent; Organizer mode still trusts the organizer. Related
+wallets and contract beneficial owners are not automatically discovered. No public
+V4 deployment or V2/V3 authority change is implied. See [V4 revenue rules](V4-PROTOCOL-REVENUE.md).
+
 ## 1. Three Different Administrative Authorities
 
 | Authority | Actual capability | What changing it does not do |
@@ -22,6 +30,12 @@ The intended policy is to grant system roles to reviewed contracts. The current
 registry does not enforce contract-only recipients for every grant path. A
 malicious protocol Admin can change trusted roles without first upgrading code.
 Consequently, protecting ProxyAdmin ownership alone is insufficient.
+
+The transferFrom consequence is regression-tested explicitly: a maliciously
+granted IREGISTRY_ROLE/VOTING_ROLE can debit approved users into Pool bonds/pledges
+without their normal Registry/Voting call. Revocation blocks further calls, not
+past token movements. This is a trust boundary, not a blanket false positive.
+See [the scoped High review](SLITHER-HIGH-REVIEW-2026-12-02.md).
 
 Sources: [registry](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/extensions/Roles/RolesRegistryUpgradeable.sol),
 [role modifiers](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/contracts/BERT/extensions/Roles/RolesAwareUpgradeable.sol),

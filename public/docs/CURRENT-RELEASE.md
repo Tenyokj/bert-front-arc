@@ -3,7 +3,7 @@
 This is the current integration summary for **BERT V2.4 rollout (revenue policy active)** with retained V2.3 grant rules, **Community Layer
 V3.2.1**, and **Console V0.1.0 Beta** on **Arc Testnet, chain ID 5042002**.
 Protocol-layer versions are independent of each contract's `@custom:version`.
-The [deployment manifest](../deployments/arc-testnet-v3.json) identifies addresses;
+The [deployment manifest](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/deployments/arc-testnet-v3.json) identifies addresses;
 the [documentation audit](DOCUMENTATION-AUDIT-2026-10-24.md) records verification.
 
 **Current releases: V2.4, installed on Arc Testnet November 24, 2026 with revenue activated November 27, 2026; Community Layer V3.2.1, deployed October 25, 2026.**
@@ -15,7 +15,7 @@ existing proxy and immutable ProtocolRevenueTreasury 1.0.0 is deployed. All thre
 V2 modules are active, captured custody/storage/wiring were preserved, and V2
 Graph v0.4.0 plus both client GraphQL proxies were verified. See the
 [receipt-backed rollout record](V2.4-ARC-TESTNET-RELEASE.md) and
-[current staged V2.4 addresses](../deployments/arc-testnet-v2.4-rollout.json).
+[current staged V2.4 addresses](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/deployments/arc-testnet-v2.4-rollout.json).
 The consolidated manifest records the installed implementation. Its exact
 pre-upgrade snapshot is archived as `deployments/arc-testnet-pre-v2.4.json`.
 Historical rollout/rehearsal tools use that snapshot, not the current manifest.

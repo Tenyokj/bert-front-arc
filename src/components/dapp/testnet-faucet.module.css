@@ -1,0 +1,6 @@
+.island { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20; display: flex; justify-content: flex-end; width: fit-content; margin: 24px 12px 12px auto; max-width: calc(100% - 24px); }
+.island a { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border: 1px solid #98acfa70; border-radius: 24px; background: #10152df5; color: #d9e7ff; box-shadow: 0 8px 32px #02061770; text-decoration: none; font-size: 13px; }
+.island a:hover { border-color: #9de8ff; background: #1d2345; }
+.island a:focus-visible { outline: 3px solid #9de8ff; outline-offset: 3px; }
+.island small { display: block; font-size: 10px; margin-top: 3px; color: #a4b7df; }
+@media(max-width:600px) { .island { position: static; } }

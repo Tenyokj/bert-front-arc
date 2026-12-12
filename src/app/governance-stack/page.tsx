@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SiteFrame } from "@/components/site/SiteFrame";
+import { V4Guide } from "@/components/site/V4Guide";
 
 export default function GovernanceStackPage() {
   return (
@@ -26,6 +27,7 @@ export default function GovernanceStackPage() {
           </aside>
 
           <main className="space-y-12 border-t border-white/12 pt-8">
+            <V4Guide topic="architecture" />
             <section id="overview" className="space-y-4">
               <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">Stack Overview</h2>
               <p className="text-base leading-relaxed text-slate-700 dark:text-slate-200">
@@ -37,8 +39,8 @@ export default function GovernanceStackPage() {
                 and <strong>execution</strong> (grant distribution and completion tracking).
               </p>
               <p className="text-base leading-relaxed text-slate-700 dark:text-slate-200">
-                The current deployment should be understood as <strong>BERT Protocol V2</strong>: same modular foundation, but a more opinionated
-                post-vote execution layer. The upgrade focused on <strong>IdeaRegistry</strong>, <strong>FundingPool</strong>, and
+                The global funding deployment uses <strong>V2.4 infrastructure with V2.3 grant rules</strong>; V3.2.1 adds isolated Community governance, and V4 adds sponsored requests on Arc Testnet. The V2
+                post-vote execution upgrade focused on <strong>IdeaRegistry</strong>, <strong>FundingPool</strong>, and
                 <strong> GrantManager</strong> so proposal quality signals and treasury release logic could evolve without replacing the entire stack.
               </p>
             </section>

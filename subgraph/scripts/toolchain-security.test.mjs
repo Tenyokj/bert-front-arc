@@ -5,10 +5,45 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { pathToFileURL } from "node:url";
+import { createServer } from "node:http";
+import { once } from "node:events";
 
 const require = createRequire(import.meta.url);
+test("Graph build patches retain the reviewed CLI and WebSocket major", async () => {
+  const lock = JSON.parse(await readFile(new URL("../package-lock.json", import.meta.url), "utf8"));
+  assert.equal(lock.packages["node_modules/@graphprotocol/graph-cli"].version, "0.98.1");
+  for (const [name, entry] of Object.entries(lock.packages)) {
+    if (name.endsWith("node_modules/cross-spawn")) assert.equal(entry.version, "7.1.1", name);
+    if (name.endsWith("node_modules/ws")) assert.equal(entry.version, "7.5.14", name);
+    if (name.endsWith("node_modules/follow-redirects")) assert.equal(entry.version, "1.16.3", name);
+  }
+});
 const cliRoot = path.dirname(require.resolve("@graphprotocol/graph-cli/package.json"));
 const cliRequire = createRequire(path.join(cliRoot, "package.json"));
+
+test("actual Graph gluegun HTTP adapter retains JSON, redirects and error handling", { timeout: 10000 }, async (t) => {
+  const gluegunRoot = path.dirname(cliRequire.resolve("gluegun/package.json"));
+  const { http } = require(path.join(gluegunRoot, "build/toolbox/http-tools.js"));
+  const server = createServer(async (request, response) => {
+    if (request.url === "/slow") return;
+    if (request.url === "/redirect") { response.writeHead(302, { location: "/echo" }); response.end(); return; }
+    const chunks = [];
+    for await (const chunk of request) chunks.push(chunk);
+    response.writeHead(request.url === "/fail" ? 400 : 200, { "content-type": "application/json" });
+    response.end(JSON.stringify({ url: request.url, method: request.method, marker: request.headers["x-bert-test"], body: Buffer.concat(chunks).toString() }));
+  });
+  server.listen(0, "127.0.0.1"); await once(server, "listening");
+  t.after(() => new Promise((resolve) => { server.closeAllConnections(); server.close(resolve); }));
+  const api = http.create({ baseURL: `http://127.0.0.1:${server.address().port}`, proxy: false, headers: { "x-bert-test": "fixture" } });
+  const get = await api.get("/echo", { value: "a b" });
+  assert.equal(get.ok, true); assert.equal(get.data.marker, "fixture");
+  assert.equal(new URL(get.data.url, api.getBaseURL()).searchParams.get("value"), "a b");
+  const post = await api.post("/echo", { request: "local" });
+  assert.equal(post.ok, true); assert.deepEqual(JSON.parse(post.data.body), { request: "local" });
+  assert.equal((await api.get("/redirect")).data.url, "/echo");
+  assert.equal((await api.get("/fail")).problem, "CLIENT_ERROR");
+  assert.equal((await api.get("/slow", {}, { timeout: 50 })).problem, "TIMEOUT_ERROR");
+});
 const { default: decompress } = await import(pathToFileURL(cliRequire.resolve("decompress")));
 const { extractZipAndGetExe } = await import(
   pathToFileURL(path.join(cliRoot, "dist/command-helpers/local-node.js"))

@@ -59,6 +59,21 @@ export function LandingHeroArt() {
 const layers = [
   { tab: "Global funding", version: "V2.4", label: "ONE IDEA. A CLEAR PATH TO FUNDING.", title: "Put your idea in motion.", description: "Submit a proposal with a funding target. Backers commit USDC to the idea they choose. A viable winner receives funding through milestone-based grant delivery.", steps: [{ icon: FiFileText, title: "Propose", detail: "An idea, a target, an author bond." }, { icon: FiUsers, title: "Back", detail: "USDC pledges determine support." }, { icon: FiCheck, title: "Deliver", detail: "Proof, review, staged grant payouts." }], href: "/rounds", action: "Explore funding rounds", tag: "LOSING PLEDGES HAVE A REFUND PATH", visualTitle: "From support to delivery", visualNote: "V2.3 grant rules retained in V2.4", center: "Winning idea", legend: ["Author bond", "Voting pledges", "Grant escrow"] },
   { tab: "Community governance", version: "V3.2.1", label: "YOUR COMMUNITY. ITS OWN RULES.", title: "Build a place for collective decisions.", description: "Create a Community with its own treasury, membership and governance settings. Validate proposals, run Binary or Slate votes, then authorize execution with milestones and Admin quorum.", steps: [{ icon: FiLayers, title: "Create", detail: "An isolated Hub and Treasury." }, { icon: FiUsers, title: "Decide", detail: "Community-local roles and voting." }, { icon: FiCheck, title: "Execute", detail: "Supporter review plus Admin quorum." }], href: "/v3", action: "Explore Communities", tag: "ISOLATED TREASURY / LOCAL GOVERNANCE", visualTitle: "A shared decision, clear boundaries", visualNote: "Existing Communities retain their own contracts", center: "Community Hub", legend: ["Members", "Validators", "Admins"] },
+  {
+    tab: "Sponsored work", version: "V4", label: "YOUR BRIEF. COMPETING APPROACHES.",
+    title: "Commission work. Pay for accepted progress.",
+    description: "Fund a clear brief with test USDC. Applicants propose a solution and milestone schedule. The organizer, a fixed Jury or eligible snapshot Community Members select the executor and review each stage.",
+    steps: [
+      { icon: FiFileText, title: "Define", detail: "Requirements, budget, deadlines and who decides." },
+      { icon: FiUsers, title: "Select", detail: "Compare applications and their exact milestones." },
+      { icon: FiCheck, title: "Review & pay", detail: "Accepted stages earn executor credits; withdrawals are separate." },
+    ],
+    href: "/v4", action: "Explore sponsored requests",
+    tag: "PREFUNDED ESCROW / NO BUILT-IN ARBITRATION",
+    visualTitle: "A brief becomes staged delivery",
+    visualNote: "3% fee on accepted gross only; free applications and refunds",
+    center: "Order escrow", legend: ["Sponsor budget", "Chosen executor", "Stage review"],
+  },
 ] as const;
 
 export function LandingLayers() {
@@ -67,15 +82,16 @@ export function LandingLayers() {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   return (
     <div className={styles.layers}>
-      <div className={styles.layerTabs} role="tablist" aria-label="Protocol layer" onKeyDown={(event) => {
+      <div className={styles.layerTabs} role="tablist" aria-label="Protocol layer" aria-orientation="horizontal" onKeyDown={(event) => {
         if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
         event.preventDefault();
-        const next = event.key === "Home" ? 0 : event.key === "End" ? 1 : 1 - selected;
+        const next = event.key === "Home" ? 0 : event.key === "End" ? layers.length - 1
+          : (selected + (event.key === "ArrowRight" ? 1 : -1) + layers.length) % layers.length;
         setSelected(next); tabs.current[next]?.focus();
       }}>{layers.map((item, index) => <button ref={(node) => { tabs.current[index] = node; }} id={`layer-tab-${index}`} key={item.tab} role="tab" type="button" aria-selected={selected === index} aria-controls="layer-panel" tabIndex={selected === index ? 0 : -1} onClick={() => setSelected(index)}>{item.tab}<span>{item.version}</span></button>)}</div>
       <div id="layer-panel" role="tabpanel" aria-labelledby={`layer-tab-${selected}`} className={styles.layerPanel} tabIndex={0}>
         <div key={`${selected}-copy`} className={styles.layerCopy}><p className={styles.eyebrow}>{layer.label}</p><h3>{layer.title}</h3><p>{layer.description}</p><div className={styles.layerSteps}>{layer.steps.map(({ icon: Icon, title, detail }) => <div key={title}><Icon aria-hidden /><div><strong>{title}</strong><span>{detail}</span></div></div>)}</div><Link className={styles.darkButton} href={layer.href}>{layer.action}<FiPlus aria-hidden /></Link></div>
-        <div key={`${selected}-visual`} className={`${styles.layerVisual} ${selected === 1 ? styles.layerViolet : ""}`}>
+        <div key={`${selected}-visual`} className={`${styles.layerVisual} ${selected === 1 ? styles.layerViolet : selected === 2 ? styles.layerRose : ""}`}>
           <div className={styles.visualTop}><span>{layer.version}</span><FiCode aria-hidden /><span>PROTOCOL FLOW</span></div><p className={styles.visualTitle}>{layer.visualTitle}</p>
           <div className={styles.flowDiagram} aria-label={`${layer.center}: ${layer.legend.join(", ")}`}>
             <svg viewBox="0 0 400 260" fill="none" className={styles.flowLines} aria-hidden><path d="M75 65H155Q200 65 200 115M325 65H245Q200 65 200 115M200 145V216" /><circle cx="200" cy="130" r="53" /><circle cx="200" cy="130" r="70" strokeDasharray="3 9" /></svg>
