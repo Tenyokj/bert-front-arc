@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SiteFrame } from "@/components/site/SiteFrame";
 import { V4Guide } from "@/components/site/V4Guide";
 
-const UPDATED_AT = "December 4, 2026 (local candidate; not a new audit)";
+const UPDATED_AT = "December 12, 2026 (publication status; not a new audit)";
 
 export default function SecurityRoadmapPage() {
   return (
@@ -35,11 +35,12 @@ export default function SecurityRoadmapPage() {
               <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">Current Status</h2>
               <p className="text-base leading-relaxed text-slate-700 dark:text-slate-200">
                 External audits are <strong>planned</strong> but not completed yet. Current security posture is based on
-                internal testing, role-gated access controls, pause/unpause safety controls, and manual operational checks.
+                internal testing, scoped access controls and operational checks. Pause/unpause controls exist only
+                on supported V2/V3 paths, not immutable V4 orders.
               </p>
               <p className="text-base leading-relaxed text-slate-700 dark:text-slate-200">
                 Public testnet scope: V2.4 FundingPool and immutable RevenueTreasury, with retained V2.3 grant rules,
-                and V3.2.1 Community infrastructure. Existing Communities keep their deployed generation.
+                V3.2.1 Community infrastructure and V4 sponsored requests. Existing Communities keep their deployed generation.
                 Static-analysis and dependency findings remain documented; passing tests are not an independent audit.
                 <a href="/docs/V2.4-REVENUE-SECURITY-REVIEW.md" className="underline"> Read the V2.4 security review</a>.
               </p>

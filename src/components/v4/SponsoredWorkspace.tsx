@@ -36,7 +36,7 @@ function useEnvironment() {
 function Boundary({ error, configured }: { error: string | null; configured: boolean }) {
   if (error) return <div role="alert" className={styles.error}><strong>V4 configuration could not be used.</strong><p>{error}</p></div>;
   if (configured) return null;
-  return <section className={styles.notice} data-testid="v4-unconfigured"><FaShieldHalved aria-hidden="true" /><div><h2>No V4 deployment is configured.</h2><p>The contracts have passed local acceptance. Public V4 roots have not been published in the release configuration. This is not a directory with zero jobs: no onchain directory has been read.</p><p>No wallet signature, token approval or payment is requested here. V2 and V3 remain separate.</p></div></section>;
+  return <section className={styles.notice} data-testid="v4-unconfigured"><FaShieldHalved aria-hidden="true" /><div><h2>No V4 deployment is configured.</h2><p>This client has no reviewed V4 release configuration for the selected network. This is not a directory with zero jobs: no onchain directory has been read. Check the published Arc Testnet release and the selected network configuration.</p><p>No wallet signature, token approval or payment is requested here. V2 and V3 remain separate.</p></div></section>;
 }
 
 export function SponsoredDirectory() {

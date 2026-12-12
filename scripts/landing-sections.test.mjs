@@ -41,11 +41,22 @@ test("map distinguishes locations from devices and missing coverage from zero", 
 
 test("Console uses a real screenshot, clearly not a live embed", () => {
   const source = read("src/components/landing/LandingMore.tsx");
-  assert.match(source, /console-snapshot\.png/);
+  assert.match(source, /console-snapshot-2026-12-12\.png/);
+  assert.match(source, /Console 0.2.0 Beta.0/);
+  assert.match(read("src/components/landing/LandingMain.tsx"), /BERT CONSOLE \/ V0.2.0 BETA.0/);
+  assert.match(read("src/components/landing/LandingMain.tsx"), /Actual Console screenshot · 12 December 2026/);
   assert.match(source, /not a live embed/);
-  const png = readFileSync(new URL("../public/landing/console-snapshot.png", import.meta.url));
+  const png = readFileSync(new URL("../public/landing/console-snapshot-2026-12-12.png", import.meta.url));
   assert.equal(png.readUInt32BE(16), 1440);
   assert.equal(png.readUInt32BE(20), 1000);
+});
+
+test("current V4 metadata and unconfigured UI do not claim the public release is unpublished", () => {
+  const metadata = read("src/app/(dapp)/v4/page.tsx");
+  const workspace = read("src/components/v4/SponsoredWorkspace.tsx");
+  assert.match(metadata, /on Arc Testnet/);
+  assert.doesNotMatch(metadata + workspace, /public roots are not yet published|Public V4 roots have not been published/);
+  assert.match(workspace, /This client has no reviewed V4 release configuration/);
 });
 
 test("stack and UI explainers do not claim partnerships, active World ID or wallet writes", () => {
