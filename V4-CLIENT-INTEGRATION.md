@@ -6,11 +6,14 @@ advisories remain open; see [dependency triage](public/docs/V4-DEPENDENCY-TRIAGE
 PR preparation is not public rollout approval.
 The owner-approved [restricted testnet dependency decision](public/docs/V4-DEPENDENCY-DECISIONS-2026-12-10.md)
 applies only to the exact reviewed lockfiles, not mainnet, real assets or public
-transaction authorization. The installed Arc manifest has `publicWritesApproved: false`.
+transaction authorization. On 12 December the owner separately approved main-site
+V4 actions for Arc Testnet. The installed manifest has `publicWritesApproved: true`;
+no mainnet, agent broadcasting or old V2/V3 configuration changes are authorized.
 
 Status update, 11 December 2026: all 14 infrastructure creations are deployed on
 Arc Testnet, the separate V4 Graph is synced and Console PR #8 is merged.
-The exact receipt/runtime manifest is installed with public signatures OFF.
+The exact receipt/runtime manifest is installed; its separate 12 December approval
+enables Arc-only actions after the unchanged full provenance checks.
 See [current Arc readiness](V4-ARC-READINESS.md) for addresses and remaining gates.
 Local lifecycle evidence below remains historical local evidence, not proof of
 a public delivery pilot or mainnet safety. Frontend PR #63 remains a draft.
@@ -41,7 +44,7 @@ application slot is read independently of the visible candidate page. Unknown
 transaction outcomes stay visible and locked until exact receipt recovery.
 
 This client-only UX change does not alter contracts, fixed terms, budget or the
-main candidate's disabled public-write flag. Local browser evidence is not a
+reviewed manifest's runtime/provenance checks. Local browser evidence is not a
 completed public pilot.
 
 - `/v4`: Organizer/Jury directory and separate Community directory, six entries per page.
@@ -67,8 +70,8 @@ from hashes. Human-readable metadata fetching is not implemented yet.
 
 ## Snapshot-Origin Community Creation
 
-Implemented locally; public Arc writes remain disabled by the unapproved release
-manifest. This route does not replace the existing V3 creation route or change
+Available for the reviewed Arc Testnet release and explicitly pinned local fixtures.
+This route does not replace the existing V3 creation route or change
 its Factory defaults. It derives the new Factory from the reviewed origin and
 the reserve from the pinned ProtocolRevenueTreasury, not from editable form inputs.
 
@@ -426,8 +429,9 @@ learned from an arbitrary RPC to authorize spending. Public writes remain disabl
 
 ## Arc Release Guard (5 December 2026)
 
-`src/lib/v4-release-manifest.ts` now contains the verified 11 December infrastructure
-with `publicWritesApproved: false`. This installs provenance, not signing approval.
+`src/lib/v4-release-manifest.ts` contains the verified 11 December infrastructure.
+The owner separately approved `publicWritesApproved: true` on 12 December for the
+main-site Arc Testnet client. Exporting a manifest alone never gives that approval.
 Arc signing cannot be enabled by env addresses, runtime env values, matching getters
 or RPC-returned bytecode. Local behavior remains unchanged.
 

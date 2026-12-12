@@ -39,8 +39,8 @@ export default function GovernanceStackPage() {
                 and <strong>execution</strong> (grant distribution and completion tracking).
               </p>
               <p className="text-base leading-relaxed text-slate-700 dark:text-slate-200">
-                The global funding deployment uses <strong>V2.4 infrastructure with V2.3 grant rules</strong>; V3.2.1 adds isolated Community governance, while V4 remains local. The V2
-                post-vote execution layer. The upgrade focused on <strong>IdeaRegistry</strong>, <strong>FundingPool</strong>, and
+                The global funding deployment uses <strong>V2.4 infrastructure with V2.3 grant rules</strong>; V3.2.1 adds isolated Community governance, and V4 adds sponsored requests on Arc Testnet. The V2
+                post-vote execution upgrade focused on <strong>IdeaRegistry</strong>, <strong>FundingPool</strong>, and
                 <strong> GrantManager</strong> so proposal quality signals and treasury release logic could evolve without replacing the entire stack.
               </p>
             </section>

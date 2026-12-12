@@ -83,7 +83,7 @@ export function v4WriteAccess(deployment: V4Deployment | null, readChain: number
     if (!deployment || v4WriteChain(deployment, { recovery: true }) !== readChain) throw new Error("The configured read network does not match the reviewed V4 deployment.");
     if (deployment.chainId === 31337) return { enabled: true, reason: "Reviewed local deployment", pins: localPins };
     const r = reviewedV4Release(false);
-    return { enabled: r.publicWritesApproved, reason: r.publicWritesApproved ? "Reviewed Arc Testnet pilot release" : "Arc writes are not approved; exact read-only recovery remains available.", pins: {
+    return { enabled: r.publicWritesApproved, reason: r.publicWritesApproved ? "Reviewed Arc Testnet release; test assets only" : "Arc writes are not approved; exact read-only recovery remains available.", pins: {
       registry: hash(r.components.SponsoredRevenueRequestRegistry.runtimeHash), token: hash(r.token.runtimeHash),
       community: hash(r.components.SponsoredCommunityRequestRegistry.runtimeHash), origin: hash(r.components.CommunitySnapshotHubDeployer.runtimeHash),
     } as V4RuntimePins };

@@ -8,7 +8,7 @@ assert(rpc.protocol === "https:" && !rpc.username && !rpc.password, "Use an expl
 const load = loadV4Client();
 const release = load("v4-release");
 const manifest = release.reviewedV4Release(false);
-assert.equal(manifest.publicWritesApproved, false, "This pre-pilot check must not approve public writes.");
+assert.equal(typeof manifest.publicWritesApproved, "boolean");
 const deployment = {
   chainId: manifest.chainId,
   registry: manifest.components.SponsoredRevenueRequestRegistry.address,
@@ -67,11 +67,11 @@ for (const [name, component] of [...Object.entries(manifest.components), ["Proxy
 console.log(JSON.stringify({
   checkedAt: new Date().toISOString(), chainId: manifest.chainId,
   runtimeVerifiedBlock: block.toString(), components: Object.keys(manifest.components).length,
-  publicWritesApproved: false, directories,
+  publicWritesApproved: manifest.publicWritesApproved, directories,
   graph: { endpoint, rootId, deployment: meta.deployment, block: meta.block.number, coverage: index.coverage, observedRequests: index.observedRequests },
   sources,
   sourcePublicationComplete: sources.every((source) => ["verified-full", "verified-partial"].includes(source.status)),
   fullSourceMatchComplete: sources.every((source) => source.status === "verified-full"),
-  status: "read-only-pre-pilot-check", nativeDeliveryPilotComplete: false,
-  note: "No transactions sent. Published source is not an audit. Empty directories are not delivery-pilot evidence.",
+  status: "read-only-infrastructure-check", deliveryPilotsChecked: false,
+  note: "No transactions sent or approval flag modified. Published source is not an audit. Pilot acceptance is recorded separately.",
 }, null, 2));

@@ -102,7 +102,8 @@ test("token amounts are not formatted as USDC when six decimals cannot be confir
 test("new pages expose three layers, honest completion scope and a no-signature official faucet link", () => {
   const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
   const how = read("src/app/how-it-works/page.tsx");
-  for (const value of ["id: \"v2\"", "id: \"v3\"", "id: \"v4\"", "NO PUBLIC V4 DEPLOYMENT", "74359134", "wall-clock"]) assert(how.includes(value));
+  for (const value of ["id: \"v2\"", "id: \"v3\"", "id: \"v4\"", "PUBLIC ARC TESTNET", "NO BUILT-IN ARBITRATION", "74359134", "wall-clock"]) assert(how.includes(value));
+  assert(!how.includes("NO PUBLIC V4 DEPLOYMENT"));
   assert(!how.includes("how-flow-arc.svg"));
   const faucet = read("src/components/dapp/TestnetFaucet.tsx");
   assert.match(faucet, /https:\/\/faucet.circle.com\//);

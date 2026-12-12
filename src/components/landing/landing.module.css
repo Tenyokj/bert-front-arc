@@ -203,8 +203,8 @@
 .sectionHeading > p { max-width: 330px; font-size: 15px; color: var(--muted); line-height: 1.8; padding-bottom: 3px; }
 .protocolSection { background: #f7f7fb; }
 .layers { background: #11172bcc; border: 1px solid #7889be30; border-radius: 15px; overflow: hidden; box-shadow: 0 12px 50px #02040d20; }
-.layerTabs { display: flex; border-bottom: 1px solid #7889be30; padding: 0 34px; gap: 40px; }
-.layerTabs > button { display: flex; align-items: center; gap: 12px; background: transparent; color: #a2abc6; font-size: 15px; font-weight: 600; padding-block: 23px; position: relative; border: 0; }
+.layerTabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid #7889be30; padding: 0 34px; gap: 40px; }
+.layerTabs > button { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; min-width: 0; text-align: left; background: transparent; color: #a2abc6; font-size: 15px; font-weight: 600; padding-block: 23px; position: relative; border: 0; }
 .layerTabs > button::after { content: ""; position: absolute; height: 3px; bottom: 0; left: 0; right: 0; background: transparent; transition: background 200ms; }
 .layerTabs > button[aria-selected="true"] { color: #c7bdff; }
 .layerTabs > button[aria-selected="true"]::after { background: #5064ff; }
@@ -223,6 +223,7 @@
 .darkButton:hover { background: #3944a4; transform: translateY(-2px); }
 .layerVisual { --diagram-accent: #657bff; margin: 20px 20px 20px 0; padding: 26px; border-radius: 9px; position: relative; background: radial-gradient(ellipse at 50% 45%, #29345b6b, transparent 65%), #0f1429; color: white; animation: panelIn 400ms ease both; overflow: hidden; }
 .layerViolet { --diagram-accent: #b592ff; background: radial-gradient(ellipse at 50% 45%, #44315e77, transparent 65%), #18132b; }
+.layerRose { --diagram-accent: #f399b9; background: radial-gradient(ellipse at 50% 45%, #63354f66, transparent 65%), #1b142c; }
 .visualTop { display: flex; align-items: center; gap: 12px; color: #929dbc; font: 12px/1.5 ui-monospace, monospace; letter-spacing: .08em; }
 .visualTop > span:first-child { border: 1px solid #ffffff24; padding: 4px 7px; border-radius: 3px; color: #b4c0ec; margin-right: auto; }
 .visualTitle { font-family: var(--landing-display), sans-serif; font-size: 23px; line-height: 1.25; letter-spacing: -.03em; margin-top: 32px !important; text-align: center; }

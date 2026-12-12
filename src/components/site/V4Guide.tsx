@@ -5,7 +5,7 @@ const content = {
   architecture: [
     ["A separate order, not a Pool upgrade", "RevenueRequestRegistry deploys registered request children bound to the fee router and token. Requests store applications and select isolated delivery escrows. V2 FundingPool is not the sponsor's spendable balance."],
     ["Authority is an explicit choice", "Organizer, fixed Jury or authenticated Community select an executor and review proofs. Community mode adds historical membership, current Admin consent and a frozen conflict-adjusted electorate. All modes share the escrow lifecycle."],
-    ["History must really exist", "The V3 membership-history/origin extension is a new local generation, not a reconstruction of past Members on old Hubs. Snapshot support must be verified before accepting a Community for V4."],
+    ["History must really exist", "The deployed membership-history/origin extension uses a separate snapshot-capable Factory. It does not reconstruct past Members on old Hubs. Snapshot support must be verified before accepting a Community for V4."],
   ],
   governance: [
     ["Selection and delivery are distinct decisions", "The authority selects an application, then the executor accepts the exact agreement. The configured review mode later decides each proof. An award, an approval ballot, credit vesting and an actual withdrawal are separate transitions."],
@@ -36,9 +36,9 @@ const content = {
 
 export function V4Guide({ topic }: { topic: keyof typeof content }) {
   return <section id="v4-scope" className="space-y-5 rounded-3xl border border-violet-300/25 bg-gradient-to-br from-blue-400/5 to-violet-400/10 p-6 md:p-8">
-    <p className="flex items-center gap-2 text-xs uppercase tracking-wider text-violet-300"><FiLayers aria-hidden /> V4 · LOCAL CANDIDATE, NOT A PUBLIC RELEASE</p>
+    <p className="flex items-center gap-2 text-xs uppercase tracking-wider text-violet-300"><FiLayers aria-hidden /> V4 · ARC TESTNET / TEST ASSETS ONLY</p>
     <h2 className="text-2xl font-semibold">Sponsored briefs, explicit review and isolated delivery.</h2>
     <div className="grid gap-6 lg:grid-cols-3">{content[topic].map(([heading, copy]) => <article key={heading}><h3 className="font-semibold">{heading}</h3><p className="mt-3 text-sm leading-7 text-slate-300">{copy}</p></article>)}</div>
-    <div className="flex flex-wrap gap-5 text-sm text-cyan-200"><Link href="/how-it-works#v4">Follow the V4 workflow</Link><a href="/docs/V4-SPONSORED-REQUESTS-SPEC.md" className="inline-flex items-center gap-2"><FiBookOpen aria-hidden /> Full source specification</a><Link href="/v4">Read-only/local interface</Link></div>
+    <div className="flex flex-wrap gap-5 text-sm text-cyan-200"><Link href="/how-it-works#v4">Follow the V4 workflow</Link><a href="/docs/V4-SPONSORED-REQUESTS-SPEC.md" className="inline-flex items-center gap-2"><FiBookOpen aria-hidden /> Full source specification</a><Link href="/v4">Explore sponsored requests</Link></div>
   </section>;
 }

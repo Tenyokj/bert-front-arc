@@ -1,14 +1,17 @@
 # V4 Arc Testnet: Infrastructure And Client Readiness
 
-Status: **11 December 2026, deployed infrastructure; client signing disabled**.
-This is not a completed native delivery pilot, final V4 release or mainnet approval.
+Status: **12 December 2026, public Organizer pilot complete; main-site Arc signing approved, publication pending**.
+Jury/Community native-fork checks passed. Final V4 release and main-site client
+publication remain pending; this is not mainnet approval.
 
 ## Completed Public Infrastructure
 
 - Core rollout verification confirmed all 14 creation receipts, deployed runtime
   hashes, reciprocal bindings and new Factory ownership at block **76815803**.
-- The client now contains that exact exported manifest with
-  `publicWritesApproved: false`. Environment addresses cannot enable signatures.
+- The client contains that exact exported manifest. The owner separately approved
+  `publicWritesApproved: true` on 12 December for the main Arc Testnet site.
+  Environment addresses alone cannot authorize signatures. Runtime/creation/
+  Factory/ProxyAdmin-owner checks remain unchanged; mainnet is rejected.
 - The isolated V4 Graph is deployed and responds without indexing errors.
 - Console [PR #8](https://github.com/Tenyokj/bert-console-arc/pull/8) is merged.
   Frontend [PR #63](https://github.com/Tenyokj/bert-front-arc/pull/63) remains a draft.
@@ -18,7 +21,7 @@ This is not a completed native delivery pilot, final V4 release or mainnet appro
 ## Read Configuration
 
 These are public addresses, not secrets or signing authorization. Apply only to
-the intended Arc Testnet preview; do not copy them into local chain 31337 setup.
+the approved Arc Testnet main site or preview; do not copy them into local chain 31337 setup.
 Existing V2/V3 configuration and the wallet connector remain unchanged.
 
 ```dotenv
@@ -32,7 +35,7 @@ NEXT_PUBLIC_V4_TREASURY_ADDRESS=0xeCF9D2fD1914D1aFa124498931fdAA976D4e143b
 The new snapshot Factory is `0x5bc6651CBa454EC5511e7b6ba16c55e562b37E20`.
 Do **not** substitute it for the old `NEXT_PUBLIC_V3_FACTORY_ADDRESS`.
 Local runtime env pins are not needed to authorize Arc: the reviewed compiled
-manifest supplies the pins, and its approval flag is currently false.
+manifest supplies the pins, with its separately approved signing flag set to true.
 
 Graph endpoint:
 `https://api.studio.thegraph.com/query/1742046/bert-v-4-arc-testnet/v4.0.0`.
@@ -77,21 +80,27 @@ First run, 11 December at 19:03:53 UTC:
 
 ## Remaining Acceptance
 
-1. Source publication is complete with the three explicitly recorded partial
-   matches above; byte-for-byte metadata reproduction for those is not claimed.
+1. Source publication is complete. A fresh read-only check on 12 December at
+   runtime block 76934758 found 14 full and two partial matches (ProxyAdmin and
+   ProtocolRevenueTreasury); byte-for-byte metadata reproduction for those is not claimed.
    Do not change contracts or redeploy merely to obtain a verification badge.
 2. The owner approved a **separate Preview only** for the public pilot. Production
    signing/configuration and V2/V3 must remain unchanged, and the owner manually
    confirms test-wallet transactions. That approval is not permission for an
-   agent to broadcast. The present branch still has signing disabled; enable the
-   approved pilot build separately after source verification, never silently in
-   the production PR.
-3. Execute bounded native Arc test-USDC scenarios for Organizer, Jury and a new
-   snapshot Community, using independent eligible test wallets. Reconcile actual
-   approval, executor withdrawal, sponsor refund, fee collection and Treasury
-   forwarding receipts with RPC, Graph and Console. Public time windows remain real.
-4. Publish the tested frontend and final release evidence/status only after those
-   gates pass. Do not relabel the historical local mock-token runs as native runs.
+   agent to broadcast. The owner subsequently approved main-site Arc Testnet
+   actions on 12 December; this is a separate explicit decision, not an automatic
+   extension of the earlier Preview permission. No agent send is authorized.
+3. **Accepted within separate scopes:** public Organizer order 1 is complete:
+   1 test USDC = 0.776 executor + 0.024 Treasury + 0.20 organizer refund, with zero
+   residual order custody/credits and matching Graph/Console results. Automated
+   Jury and new snapshot-Community native-fork runs passed 127 local transactions,
+   including corrections, settlement and two no-quorum refunds. The owner chose
+   these automated checks instead of additional manual public pilots. They are
+   not public Jury/Community or MetaMask/browser acceptance. Core evidence:
+   `docs/V4-ARC-ACCEPTANCE.md` and its linked public/fork JSON reports.
+4. Finalize PR 63 with the now-approved main-site signing, update the public docs
+   and publish the final release/status. Do not relabel local mock-token or fork
+   runs as public receipts. No new manual wallet pilot is required by this plan.
 
 There is no built-in arbitration. An accepted milestone charges 3% of its gross
 budget; all earned V4 fees go to the fixed Treasury, separately from the V2.4
