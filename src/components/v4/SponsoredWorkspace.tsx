@@ -55,7 +55,7 @@ export function SponsoredDirectory() {
       <p className={styles.eyebrow}>BERT V4 / Sponsored Requests</p>
       <h1>A clear brief.<br /><span>Accountable delivery.</span></h1>
       <p>Organizers define the work and fund its budget. Applicants propose a solution. The selected executor delivers agreed milestones, reviewed by the organizer, a fixed Jury or a Community.</p>
-      <div className={styles.pills}><span>Prefunded, isolated budgets</span><span>3% of accepted gross</span><span>Local client preview</span></div>
+      <div className={styles.pills}><span>Prefunded, isolated budgets</span><span>3% of accepted gross</span><span>Test assets only / no arbitration</span></div>
       <Link href="/v4/create" className={styles.link}>Prepare a sponsored brief <FaArrowRight aria-hidden="true" /></Link>
     </header>
     <div className={styles.modes}>
