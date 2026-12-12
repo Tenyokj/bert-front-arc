@@ -50,7 +50,29 @@ Order #1 is `0x790b03c6aE0b35045F5349CF2933D87DE1FfDA45`, funded with
 1 test USDC. Creation, exact approval and funding receipts were checked separately;
 funding consumed the approval. Evidence is kept outside Git in
 `release-evidence/v4-organizer-pilot-01-{creation,funding}.json`.
-No application, accepted delivery or public payout is established by these receipts.
+Those receipts alone establish neither an application nor accepted delivery/payout.
+
+Application #1 was separately confirmed in canonical block 76822363:
+`0xceace3b26b42c8d4087079e604acc0fc810448d7fa62c295e6047a8d3ec2a5da`.
+The executor is `0x6eA54179ba3004bc35cfAf6A67ddd9C6e5A1c6cc`;
+its ordered stages are 0.30 and 0.50 test USDC, each with a 24-hour delivery window.
+The readable proposal/agreement reconstructed from the owner's supplied text
+matches both submitted hashes and the exact schedule. Receipt recovery passed
+the installed public provenance guard. At block 76918624 selection was open,
+application #1 was not withdrawn, no executor was selected and the request still
+held 1 test USDC. The public Graph independently indexed the matching application
+without indexing errors. This is not a completed delivery or payout pilot.
+
+The simplified UI is deployed and guest-checked at:
+https://bert-front-arc-ko8f-c2h9rfxmn-tenyokjs-projects.vercel.app/v4/requests/direct/1
+
+Deployment `dpl_3xuTtqM4mziAwFJZcGK4bp3yeizA`, application commit `062e497`,
+Preview only. All 325 Node tests and the local Organizer/Jury browser lifecycle
+passed, including correction, exact recovery and separate withdrawals/fee forwarding.
+These browser settlement tests use owned chain 31337 and MockUSDC, not public
+funds or real MetaMask. The deployed guest check at widths 1440 and 390 had no
+page errors or horizontal overflow and made no wallet calls. Main candidate
+`fa11d44` retains public signatures OFF; its 324 Node tests passed.
 
 The organizer defines the brief and maximum budget. Applicants propose the exact
 ordered milestone schedule; selection accepts that whole application, not an
