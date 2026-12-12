@@ -5,17 +5,13 @@ sponsored-work layer. It is not one contract, one Treasury or one permission mod
 Some infrastructure is upgradeable; individual V3 Communities, V4 orders and the
 revenue distributor are immutable and retain their deployed terms.
 
-**Publication update, 12 December 2026:** V4 contracts, Graph and main client are
-published on Arc Testnet. See [the release record](V4-ARC-TESTNET-RELEASE.md).
-The detailed inventory below retains its 5 December design scope; descriptions
-of V4 as local or unpublished are historical. The new snapshot Factory does not
-upgrade existing Communities. No architecture diagram is a live-health check.
-
-**Historical inventory, 5 December 2026:**
-Recorded public Arc Testnet layers are **V2.4** (with retained V2.3 grant rules) and
-**V3.2.1**. **V4** and its new full historical Membership/origin path have completed
-[local contract acceptance](V4-CONTRACT-ACCEPTANCE.md) and
-[bounded local client/indexer QA](V4-CLIENT-QA.md), not public deployment.
+**Current inventory, 12 December 2026:** public Arc Testnet layers are **V2.4**
+(with retained V2.3 grant rules), **V3.2.1** and **V4 Sponsored Requests**.
+V4 contracts, its separate Graph and main client are published; see
+[the release record](V4-ARC-TESTNET-RELEASE.md) and
+[public Organizer versus local Jury/Community acceptance](V4-ARC-ACCEPTANCE.md).
+The new snapshot Factory does not upgrade existing Communities.
+No architecture diagram is a live-health check or a mainnet approval.
 See [current releases](CURRENT-RELEASE.md) and the
 [complete ecosystem map](ECOSYSTEM-MAP.md).
 
@@ -28,10 +24,10 @@ See [current releases](CURRENT-RELEASE.md) and the
 | Global funding | IdeaRegistry, VotingSystem, FundingPool, GrantManager | Recorded public V2.4; retained V2.3 and legacy round policies |
 | Global services | RolesRegistry/RolesAware, ReputationSystem, VoterProgression | V2 authority/outcome signals, not universal V3/V4 permissions |
 | Community governance | Factory, Hub, AdminActions, module deployers, Membership, Proposal, Voting, WinnerSnapshot, MilestoneManager, Treasury | Recorded public V3.2.1; older immutable instances retain their rules |
-| Historical electorate | New snapshot Membership helper/module, matching Factory, genuine Hub origin | Local new-Community path; does not add past history to public Communities |
-| Sponsored work | Canonical revenue registry, request, Organizer/Jury/Community policies, delivery escrow, router | Local V4 candidate; no public roots or arbitration |
-| Earned revenue | Immutable ProtocolRevenueTreasury and fixed payees | Public V2.4 contract; V4 routing into it is tested locally, not publicly installed |
-| Read models | V2/V3 Graph subgraphs, client GraphQL routes, Console, direct RPC reads | Existing read surfaces; V4 indexing/client integration is pending |
+| Historical electorate | Snapshot Membership helper/module, matching Factory, genuine Hub origin | Public new-Community infrastructure; does not add past history to old Communities |
+| Sponsored work | Canonical revenue registry, request, Organizer/Jury/Community policies, delivery escrow, router | Public V4 roots and immutable orders; no built-in arbitration |
+| Earned revenue | Immutable ProtocolRevenueTreasury and fixed payees | Public V2.4 contract; V4 routing confirmed by the public Organizer settlement |
+| Read models | Separate V2/V3/V4 Graph subgraphs, client GraphQL routes, Console, direct RPC reads | Published read surfaces; event coverage is bounded by each configured index |
 | Operations | Proxy administrations, system roles, Factory/helper configuration, manifests and explorer sources | Distinct powers; matching getters or a diagram do not authenticate a deployment |
 
 ## Detailed Layer Diagrams
@@ -104,7 +100,7 @@ V3.2.1 is the recorded new-Community hotfix path. See [V3 source architecture](h
 and [authority map](AUTHORITY-MAP.md). The V4 snapshot path requires new matching
 infrastructure; it does not silently reconfigure this public Factory.
 
-### V4: Three Modes And Isolated Delivery - Local Only
+### V4: Three Modes And Isolated Delivery
 
 ```mermaid
 flowchart TB
@@ -135,21 +131,21 @@ flowchart TB
     delivery -->|only unapproved terminal remainder via request / policy| refund
     delivery -->|earned fee credit, never refund principal| router["SponsoredFeeRouter<br/>collect canonical earned delta once<br/>then separately forward"]
     root -.->|immutable reciprocal binding| router
-    router -->|all V4 fee, local integration| treasury["Existing ProtocolRevenueTreasury<br/>fixed-payee release tested locally"]
+    router -->|all earned V4 fee| treasury["Existing ProtocolRevenueTreasury<br/>fixed-payee release is a separate action"]
 ```
 
 The Community wrapper owns an underlying ordinary Organizer request; that label
 does **not** give the human organizer a Member-vote override. Full past Membership
 is not V3's winning-supporter snapshot. Losing/withdrawn applicants stay excluded.
 
-The approved **testnet candidate** withholds 300 bps from accepted gross: 100 USDC
+The deployed **Arc Testnet policy** withholds 300 bps from accepted gross: 100 USDC
 accepted means 97 executor / 3 Treasury. There is no application/refund fee or
 automatic advance. An order agrees 1-8 milestones, not V2/V3's 20/40/40 schedule.
 Approval, executor claim, fee collection, forwarding and Treasury release are
 separate steps. A blocked fee receiver cannot retroactively revoke earned executor
 pay. No arbitration or guarantee of fair subjective acceptance is claimed.
 See [specification](V4-SPONSORED-REQUESTS-SPEC.md), [Community policy](V4-COMMUNITY-POLICY.md),
-[revenue](V4-PROTOCOL-REVENUE.md) and [local acceptance](V4-CONTRACT-ACCEPTANCE.md).
+[revenue](V4-PROTOCOL-REVENUE.md) and [current acceptance](V4-ARC-ACCEPTANCE.md).
 
 ### Products, Data And Verification
 
@@ -165,22 +161,23 @@ flowchart LR
     backend -.->|signed attestation, not a spending transaction| wallet
     wallet -->|submit payload| pop["Onchain PoPVerifier"]
     pop -.->|configured gates| chain
-    chain -->|V2/V3 events| indexers["V2 / V3 subgraphs"]
+    chain -->|V2/V3/V4 events| indexers["Separate V2 / V3 / V4 subgraphs"]
     indexers -.->|possibly lagging indexed read model| dapp
     indexers -.-> console["Read-only Console"]
     chain -.->|RPC custody, proxy slots and pause reads| console
     website --> console
     evidence["Metadata / solutions / proof content<br/>URI or hash, availability not guaranteed"] -.-> dapp
-    future["LOCAL: V4 UI / indexer / Console<br/>root-qualified provenance, claims and receipts<br/>public activation pending"] -.-> wallet
-    future -.->|local candidate indexed views| console
+    v4["Published V4 dApp<br/>root-qualified provenance and reviewed intents<br/>Arc Testnet only"] --> wallet
+    indexers -.->|V4 observed records and RPC reconciliation| console
 ```
 
 The backend signer is a trust dependency. Current Arc Demo access allows testing,
 not Sybil resistance. Console never needs the wallet or verification signer.
 Indexers cannot settle rounds or authorize payouts; a UI error cannot change a
 successful receipt. Endpoint versions/addresses belong to [release records](CURRENT-RELEASE.md),
-not an undated assertion of live health. V4 client/indexer integration is locally
-tested; [public activation and native pilot](V4-CONTROLLED-ROLLOUT.md) remain pending.
+not an undated assertion of live health. V4 is published on Arc Testnet:
+[current acceptance](V4-ARC-ACCEPTANCE.md) distinguishes the public Organizer
+settlement from automated Jury/Community checks on a local native Arc fork.
 
 ## Detailed V2 Funding Reference
 
