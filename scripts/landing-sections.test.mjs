@@ -44,6 +44,7 @@ test("Console uses a real screenshot, clearly not a live embed", () => {
   assert.match(source, /console-snapshot-2026-12-12\.png/);
   assert.match(source, /Console 0.2.0 Beta.0/);
   assert.match(read("src/components/landing/LandingMain.tsx"), /BERT CONSOLE \/ V0.2.0 BETA.0/);
+  assert.match(read("src/components/landing/LandingMain.tsx"), /Actual Console screenshot · 12 December 2026/);
   assert.match(source, /not a live embed/);
   const png = readFileSync(new URL("../public/landing/console-snapshot-2026-12-12.png", import.meta.url));
   assert.equal(png.readUInt32BE(16), 1440);
