@@ -12,6 +12,17 @@ export type NewsItem = {
 
 export const newsItems: NewsItem[] = [
   {
+    id: "v4-sponsored-requests",
+    image: "/news-v4.png",
+    alt: "BERT V4 Sponsored Requests on Arc Testnet: prefunded requests, three decision modes and staged payments for accepted work.",
+    href: "https://github.com/Tenyokj/bert-core-arc/releases/tag/v4.0.0",
+    aspectRatio: "2048 / 768",
+    objectFit: "contain",
+    objectPosition: "center center",
+    backgroundClassName: "bg-[#0b020a]",
+    maxWidth: 1600,
+  },
+  {
     id: "frontend-redesign",
     image: "/news-frontend-redesign.png",
     alt: "BERT Experience: redesigned website and enhanced dApp on Arc Testnet, with a temporary winter theme. Interface mockups are illustrative, not live protocol metrics.",
